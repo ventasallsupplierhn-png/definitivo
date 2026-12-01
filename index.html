@@ -1419,7 +1419,7 @@ const AJUSTES_FABRICA = {
 if(AJUSTES_FABRICA.supabaseUrl && AJUSTES_FABRICA.supabaseKey) AJUSTES_FABRICA.apiUrl = "supabase";
 
 /* ── 1. CONSTANTES Y ESTADO GLOBAL ───────────────────────────── */
-const APP_VERSION = "13.2.0";
+const APP_VERSION = "13.2.1";
 const LS = {
   borrador : "vitra.borrador.v7",
   borradorMZ: "vitra.borradorMZ.v9",
@@ -3635,9 +3635,13 @@ function ctlFicha(pid){
       '<div class="ctl-stack"><i style="width:' + pct(c.materiales) + '%;background:#ff8a1f"></i><i style="width:' + pct(c.gastos) + '%;background:#e9b949"></i><i style="width:' + pct(Math.max(0, util)) + '%;background:#1da85a"></i></div>' +
       '<div class="ctl-legend"><span><i style="background:#ff8a1f"></i>Materiales</span><span><i style="background:#e9b949"></i>Gastos</span><span><i style="background:#1da85a"></i>Utilidad</span></div>' + ctlTablaPresupuesto(pid, base, c, pres) + ctlAvisoMatCosto(pid, v, c) : '') +
     '<div class="ctl-grid2" style="margin-top:14px"><div class="ctl-card"><h3>Gastos del proyecto</h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Fecha</th><th>Categoría</th><th>Detalle</th><th class="r">Monto</th><th></th></tr></thead><tbody>' +
-      (gastos.map(g => '<tr><td>' + cF(g.fecha) + '</td><td>' + escapeHtml(g.categoria) + '</td><td>' + escapeHtml(g.descripcion) + (g.comprobante ? '<div class="muted small">' + escapeHtml(g.comprobante) + '</div>' : '') + '</td><td class="r">' + cL(g.monto) + '</td><td class="acc">' +
+      (gastos.map(g => '<tr><td>' + cF(g.fecha) + '</td><td>' + escapeHtml(g.categoria) + (g.categoria === "Materiales" ? '<div class="muted small">se suma en Materiales</div>' : '') + '</td><td>' + escapeHtml(g.descripcion) + (g.comprobante ? '<div class="muted small">' + escapeHtml(g.comprobante) + '</div>' : '') + '</td><td class="r">' + cL(g.monto) + '</td><td class="acc">' +
         ((adm || g.usuario === SESION.usuario) ? '<button class="action-small edit" data-gasto="edit" data-id="' + g.id + '">Editar</button>' : '') + '</td></tr>').join("") || '<tr><td colspan="5" class="muted">Sin gastos registrados.</td></tr>') +
-      '</tbody><tfoot><tr><td colspan="3"><b>Total gastos</b></td><td class="r"><b>' + cL(c.gastos) + '</b></td><td></td></tr></tfoot></table></div>' +
+      '</tbody><tfoot>' + (function(){   // v13.2.1: el total coincide con la lista; lo de «Materiales» se aclara aparte
+        const tot = gastos.reduce((s,g) => s + Number(g.monto), 0), mg = tot - c.gastos;
+        return '<tr><td colspan="3"><b>Total gastos</b></td><td class="r"><b>' + cL(tot) + '</b></td><td></td></tr>' +
+          (mg > 0.004 ? '<tr><td colspan="3" class="muted small">De este total, ' + cL(mg) + ' es de categoría «Materiales» y se cuenta en la casilla Materiales (no se suma dos veces)</td><td></td><td></td></tr>' : '');
+      })() + '</tfoot></table></div>' +
       (adm && mats.length ? '<div class="doc-sub">Materiales cargados al proyecto</div><table class="ctl-t"><tbody>' + mats.map(m => { const mt = CTL.mat.find(x => x.id === m.material_id) || {}; return '<tr><td>' + cF(m.fecha) + '</td><td>' + escapeHtml(mt.nombre || "") + '</td><td class="r">' + cN(m.cantidad) + ' ' + escapeHtml(mt.unidad || "") + '</td><td class="r">' + cL(m.cantidad * m.costo_unit) + '</td></tr>'; }).join("") + '</tbody></table>' : '') + '</div>' +
     '<div class="ctl-card"><h3>Órdenes de compra' + (adm ? ' y cobros' : '') + '</h3><table class="ctl-t"><tbody>' +
       (ocs.map(o => '<tr><td><b>' + escapeHtml(o.numero) + '</b><div class="muted small">' + escapeHtml(ctlProvNombre(o.proveedor_id)) + '</div></td><td>' + ctlPill(o.estado) + '</td><td class="r">' + cL(o.total) + '</td><td class="acc"><button class="action-small edit" data-oc="ver" data-id="' + o.id + '">Ver</button></td></tr>').join("") || '<tr><td colspan="4" class="muted">Sin órdenes de compra.</td></tr>') +
