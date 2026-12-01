@@ -1,4 +1,4 @@
-# Sistema de Presupuestos · Vitra House y Muebles Zacapa · v12.9.0
+# Sistema de Presupuestos · Vitra House y Muebles Zacapa · v13.2.0
 
 Aplicación web (GitHub Pages + Supabase) de **Representaciones e Inversiones Tinoco S. de R. L.**
 Funciona en computadora y celular, también sin internet (se sincroniza al volver la conexión).
@@ -8,6 +8,8 @@ Funciona en computadora y celular, también sin internet (se sincroniza al volve
 - **Historial de cotizaciones**: etapa automática (borrador → enviada → aceptada → venta → facturada → cobrada → entregada), botón con el siguiente paso y menú con todas las acciones. Guardado en la nube, con papelera.
 - **Solicitudes del catálogo**: llegan del enlace público del catálogo.
 - **Catálogo de clientes** (administrador).
+- **📐 Materiales del cálculo al costo** (v13.2): en la ficha del proyecto, «Pasar al costo» registra lo que salió en «Calcular materiales» como costo real: salida de inventario si hay existencia, o gasto de categoría «Materiales». Queda marcado para no pasarlo dos veces.
+- **👥 Usuarios y permisos** (⚙ Configuración, administrador): crear usuarios con contraseña (sin correos) y cambiársela cuando haga falta, con opción de pedirle que ponga una propia al entrar; elegir empresas (Vitra House / Muebles Zacapa) y dar o quitar cualquier módulo. El servidor hace cumplir empresas y permisos.
 - **Trabajar sin ISV** (Configuración, administrador): cotizaciones, presupuestos de muebles, ventas y facturas sin impuesto; la factura queda con un solo «Importe».
 - **📅 Agenda de citas**: mediciones, visitas, instalaciones y entregas en vista de día, semana, mes o lista; aviso de choque de horario; recordatorio dentro del programa (notificación), archivo de calendario con alarma para el celular, Google Calendar y recordatorio al cliente por WhatsApp.
 - **💼 Mis negocios** (administrador): ingresos, gastos y utilidad de todos los negocios, con categorías propias, reportes (estado de resultados mes a mes, comparativo, gastos por categoría) en Excel y PDF. Vitra House y Muebles Zacapa pueden tomar sus datos del Control comercial (automático) o registrarse a mano.
@@ -44,11 +46,14 @@ supabase/             scripts de la base de datos y LEEME.txt con la instalació
 8. `supabase_mejoras_v12_7.sql` (Mis negocios)
 9. `supabase_mejoras_v12_8.sql` (Agenda de citas)
 10. `supabase_mejoras_v12_9.sql` (Trabajar sin ISV)
+11. `supabase_v13_usuarios_permisos.sql` (usuarios, empresas y permisos; **siempre al final**)
+
+Y la función `supabase/functions/usuarios` (Edge Function) para crear usuarios y cambiar contraseñas; ver `supabase/LEEME.txt`, paso 1k.
 
 Todos se pueden volver a ejecutar sin perder datos. Los detalles (usuarios, roles, catálogo) están en `supabase/LEEME.txt`.
 
 ## Usuarios
-Las cuentas viven en **Supabase ▸ Authentication ▸ Users** y las crea el dueño:
+Desde la v13 se crean en **⚙ Configuración ▸ 👥 Usuarios y permisos**: el usuario recibe un correo y crea su propia contraseña. También se pueden crear en **Supabase ▸ Authentication ▸ Users**. Las cuentas originales:
 `ventasallsupplierhn@gmail.com` (admin) y `ventasallsupplierhn+ventas1@…`, `+ventas2`, `+taller` (operadores).
 El rol y el nombre se cambian en **Table Editor ▸ perfiles**. El programa nunca guarda contraseñas en el código.
 

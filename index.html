@@ -474,6 +474,26 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
 .sinisv-sw{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
 .sinisv-sw:has(input:checked){border-color:var(--blue);background:#eef5ff}
 .sinisv-sw input{width:20px;height:20px;margin:2px 0 0;flex:none}.sinisv-sw b{font-size:14.5px}.sinisv-sw small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-weight:400}
+/* v13 · Usuarios y permisos */
+.sin-permiso{display:none!important}
+.usr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.usr-fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.usr-av{width:36px;height:36px;border-radius:50%;background:#e7f1ff;color:var(--blue);display:grid;place-items:center;font-weight:800;flex:none}
+.usr-n{flex:1;min-width:0;font-size:14px}.usr-n small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.usr-chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;margin:3px 4px 0 0}
+.usr-chip.a{background:#fff0e0;color:#b45309}.usr-chip.p{background:#eef2f6;color:#475467}.usr-chip.v{background:#e7f1ff;color:#1678e8}.usr-chip.m{background:#f6ece3;color:#75451f}.usr-chip.off{background:#fdecec;color:var(--red)}
+.usr-sec{font-size:12.5px;font-weight:800;color:var(--blue);margin:16px 0 7px;text-transform:uppercase;letter-spacing:.4px}.usr-sec span{text-transform:none;font-weight:600;color:var(--muted);letter-spacing:0}
+.usr-emp{display:flex;gap:10px;flex-wrap:wrap}.usr-emp label{flex:1;min-width:150px;display:flex;gap:8px;align-items:center;border:1.5px solid var(--border);border-radius:11px;padding:10px 12px;font-weight:700;cursor:pointer}
+.usr-emp label:has(input:checked){border-color:var(--blue);background:#eef5ff}.usr-emp input{width:18px;height:18px;margin:0}
+.usr-perm{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.usr-perm .h{background:#f4f8fc;font-weight:800;padding:7px 12px;font-size:13px}
+.usr-perm label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:500;cursor:pointer;margin:0}
+.usr-perm input{width:19px;height:19px;flex:none;margin:0}.usr-nota{padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#logCorreo{margin-top:8px}
+.matc-aviso{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.matc-aviso button{padding:8px 14px;white-space:nowrap}
+.matc-t td,.matc-t th{vertical-align:middle}.matc-t select{min-width:190px;padding:6px 8px}
+.usr-ck{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:.95rem;cursor:pointer}
+.usr-boton{padding:11px;border-radius:11px;font-weight:800;font-size:14.5px;border:0;cursor:pointer}
 .ctl-bajo td{background:#fff6f6}.ctl-anulada td{color:#9aa8b8;text-decoration:line-through}
 .ctl-pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap}
 .st-sol{background:#eef2f7;color:#4b5f78}.st-apr{background:#fff1d6;color:#8a5a00}.st-env{background:#e0f4f7;color:#0e6a7d}.st-par{background:#fdebd7;color:#9a4b00}
@@ -584,6 +604,7 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
     <div class="field">
       <label for="logUsuario">Usuario</label>
       <select id="logUsuario"></select>
+      <input id="logCorreo" class="hidden" type="email" autocomplete="username" placeholder="Su correo o usuario">
     </div>
     <div class="field">
       <label for="logPin">Contraseña</label>
@@ -625,7 +646,7 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
     <span class="chip chip-warn" id="chipPend" style="display:none">⏳ <span id="pendCount">0</span> por sincronizar</span>
     <span class="spacer"></span>
     <button class="btn-outline" id="btnSync">⟳ Sincronizar</button>
-    <button class="btn-ghost solo-admin" id="btnConfig">⚙ Configuración</button>
+    <button class="btn-ghost" id="btnConfig" data-perm="configuracion">⚙ Configuración</button>
     <button class="btn-ghost" id="btnSalir">⏻ Salir</button>
   </div>
 
@@ -642,17 +663,17 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
     </div>
     <div id="ageAviso" class="age-aviso hidden sb-only" role="button" tabindex="0"></div>
     <div class="home-grid">
-      <button class="mod-card" data-tab="cot" type="button" style="--c:#1678e8;--soft:#e6f0fb">
+      <button class="mod-card" data-tab="cot" data-perm="cotizar" data-emp="vidrieria" type="button" style="--c:#1678e8;--soft:#e6f0fb">
         <span class="mod-ico">▣</span>
         <div><h3>Cotización · Vitra House</h3><p>Presupuesto de vidriería por área: alto × ancho, descuento, ISV y cotización imprimible</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card" data-tab="pvc" type="button" style="--c:#159447;--soft:#e6f5ec">
+      <button class="mod-card" data-tab="pvc" data-perm="pvc" data-emp="vidrieria" type="button" style="--c:#159447;--soft:#e6f5ec">
         <span class="mod-ico">▤</span>
         <div><h3>Materiales PVC</h3><p>Perfiles, vidrio, herrajes y plan de cortes por lance a partir de las ventanas del proyecto</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card" data-tab="mue" type="button" style="--c:#75451f;--soft:#f3e9df">
+      <button class="mod-card" data-tab="mue" data-perm="cotizar" data-emp="muebles" type="button" style="--c:#75451f;--soft:#f3e9df">
         <span class="mod-ico">◧</span>
         <div><h3>Presupuesto · Muebles Zacapa</h3><p>Muebles por metro lineal, con descuento, impuesto y presupuesto imprimible</p></div>
         <span class="mod-go">↗</span>
@@ -672,22 +693,22 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
         <div><h3>Agenda de citas</h3><p>Mediciones, visitas, instalaciones y entregas, con recordatorios y aviso por WhatsApp</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card solo-admin sb-only" data-tab="neg" type="button" style="--c:#159447;--soft:#e6f5ec">
+      <button class="mod-card sb-only" data-tab="neg" data-perm="negocios" type="button" style="--c:#159447;--soft:#e6f5ec">
         <span class="mod-ico">💼</span>
         <div><h3>Mis negocios</h3><p>Ingresos, gastos y utilidad de todos los negocios, con reportes por negocio y comparativos</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card sb-only" data-tab="sol" type="button" style="--c:#0e7490;--soft:#e0f4f7">
+      <button class="mod-card sb-only" data-tab="sol" data-perm="catalogo" type="button" style="--c:#0e7490;--soft:#e0f4f7">
         <span class="mod-ico">📥</span>
         <div><h3>Solicitudes del catálogo <span class="sol-badge" id="solBadge" style="display:none">0</span></h3><p>Pedidos de cotización que envían los clientes desde el enlace del catálogo</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card solo-admin sb-only" data-tab="cat" type="button" style="--c:#b45309;--soft:#fdf1e3">
+      <button class="mod-card sb-only" data-tab="cat" data-perm="catalogo" type="button" style="--c:#b45309;--soft:#fdf1e3">
         <span class="mod-ico">🛋</span>
         <div><h3>Catálogo de clientes</h3><p>Crea y edita productos, fotos y precios; se publican al instante en el enlace</p></div>
         <span class="mod-go">↗</span>
       </button>
-      <button class="mod-card solo-admin" data-tab="adm" type="button" style="--c:#6d28d9;--soft:#efe8fc">
+      <button class="mod-card" data-tab="adm" data-perm="configuracion" type="button" style="--c:#6d28d9;--soft:#efe8fc">
         <span class="mod-ico">⚙</span>
         <div><h3>Administración</h3><p>Catálogo y precios, parámetros de cálculo, datos de empresa, servidor y usuarios</p></div>
         <span class="mod-go">↗</span>
@@ -1118,11 +1139,11 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
           <span class="ico">⟳</span>
           <span class="txt"><b>Actualizar precios</b><small>Trae la lista vigente que publicó el administrador</small></span>
         </button>
-        <button class="btn-publicar solo-admin" id="btnGuardarCatalogo" type="button">
+        <button class="btn-publicar" id="btnGuardarCatalogo" data-perm="configuracion" type="button">
           <span class="ico">💾</span>
           <span class="txt"><b>Guardar y publicar precios</b><small>Envía sus cambios a todos los dispositivos</small></span>
         </button>
-        <button class="btn-red-outline solo-admin" id="btnRestaurarCatalogo" type="button">↺ Restaurar originales</button>
+        <button class="btn-red-outline" id="btnRestaurarCatalogo" data-perm="configuracion" type="button">↺ Restaurar originales</button>
       </div>
       <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
         <div class="field">
@@ -1238,6 +1259,7 @@ a.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:
       <button type="button" data-close="modalConfig">Cerrar</button>
     </div>
     <div class="modal-body">
+      <button type="button" class="usr-boton sb-only" id="btnUsuarios" data-soloadmin="1" style="width:100%;margin-bottom:14px;background:#0b4a93;color:#fff">👥 Usuarios y permisos</button>
       <div class="alerta" id="cfgAlerta"></div>
       <div class="stack">
         <div class="info-note" id="estadoConexion" style="display:none"></div>
@@ -1397,7 +1419,7 @@ const AJUSTES_FABRICA = {
 if(AJUSTES_FABRICA.supabaseUrl && AJUSTES_FABRICA.supabaseKey) AJUSTES_FABRICA.apiUrl = "supabase";
 
 /* ── 1. CONSTANTES Y ESTADO GLOBAL ───────────────────────────── */
-const APP_VERSION = "12.9.0";
+const APP_VERSION = "13.2.0";
 const LS = {
   borrador : "vitra.borrador.v7",
   borradorMZ: "vitra.borradorMZ.v9",
@@ -1566,7 +1588,7 @@ function aplicarConfigUI(){
 }
 function pintarChipNube(){
   const chip = $("chipNube");
-  const quien = (SESION.nombre || SESION.usuario) + " · " + (SESION.rol || "usuario");
+  const quien = (SESION.nombre || SESION.usuario) + " · " + (SESION.perfil && typeof PERFILES_BASE !== "undefined" && PERFILES_BASE[SESION.perfil] ? PERFILES_BASE[SESION.perfil].txt.toLowerCase() : (SESION.rol || "usuario"));
   if(!SESION.usuario){
     chip.className = "chip chip-off";
     chip.textContent = "◉ Sin sesión";
@@ -1587,7 +1609,10 @@ function pintarChipNube(){
 
 /* ── 3b. ACCESO, ROLES Y PESTAÑAS ────────────────────────────── */
 const AVISO = (m,t) => toast(m,t);
-function usuariosLocales(){ return AJUSTES_FABRICA.usuarios || []; }
+function usuariosLocales(){
+  const vistos = new Set(), dir = typeof usrDirectorio === "function" ? usrDirectorio() : [];
+  return dir.concat(AJUSTES_FABRICA.usuarios || []).filter(u => u.usuario && !vistos.has(u.usuario) && vistos.add(u.usuario));
+}
 
 /* Huella SHA-256 de la contraseña. Permite guardar "pinHash" en vez de "pin". */
 async function huellaPin(usuario, pin){
@@ -1626,6 +1651,7 @@ function esAdmin(){ return String(SESION.rol || "").toLowerCase() === "admin"; }
 
 function aplicarRol(){
   document.body.classList.toggle("rol-operador", !esAdmin());
+  if(typeof aplicarPermisos === "function") aplicarPermisos();
 }
 function pintarUsuarios(){
   $("tablaUsuarios").innerHTML = usuariosLocales().map(u =>
@@ -1637,9 +1663,13 @@ function pintarUsuarios(){
 }
 function mostrarLogin(){
   const sel = $("logUsuario");
-  sel.innerHTML = usuariosLocales().map(u =>
-    '<option value="' + escapeHtml(u.usuario) + '">' + escapeHtml(u.nombre) + " (" + escapeHtml(u.usuario) + ")</option>").join("");
-  if(SESION.usuario) sel.value = SESION.usuario;
+  const vistos = new Set(), lista = (AJUSTES_FABRICA.usuarios || []).concat(SB_ON ? sbUsuariosNube() : []).filter(u => u.usuario && !vistos.has(u.usuario) && vistos.add(u.usuario));
+  sel.innerHTML = lista.map(u =>
+    '<option value="' + escapeHtml(u.usuario) + '">' + escapeHtml(u.nombre) + " (" + escapeHtml(u.usuario) + ")</option>").join("") +
+    (SB_ON ? '<option value="__otro">Otro usuario (escribir correo)…</option>' : '');
+  sel.onchange = () => { const o = sel.value === "__otro"; $("logCorreo").classList.toggle("hidden", !o); if(o) $("logCorreo").focus(); };
+  if(SESION.usuario && lista.some(u => u.usuario === SESION.usuario)) sel.value = SESION.usuario;
+  sel.onchange();
   $("login").style.display = "grid";
   document.body.classList.add("bloqueado");
 }
@@ -1649,9 +1679,11 @@ function abrirApp(){
   aplicarRol();
   aplicarConfigUI();
   if(typeof ageArranque === "function") setTimeout(ageArranque, 400);
+  if(typeof usrCargarDirectorio === "function") usrCargarDirectorio();
 }
 async function entrar(){
-  const usuario = $("logUsuario").value;
+  const usuario = $("logUsuario").value === "__otro" ? $("logCorreo").value.trim() : $("logUsuario").value;
+  if(!usuario){ $("logAlerta").className = "alerta show err"; $("logAlerta").textContent = "Escriba su correo o usuario."; return; }
   const pin = $("logPin").value.trim();
   const al = $("logAlerta");
   al.className = "alerta";
@@ -1664,10 +1696,12 @@ async function entrar(){
     $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar";
     if(r.ok){
       SESION = { usuario:r.usuario, nombre:r.nombre, rol:r.rol, token:r.token };
+      sesionPermisos(r);
       if(r.config) aplicarConfigServidor(r.config);
       guardarConfigLocal(); abrirApp(); $("logPin").value = "";
       sincronizar(true);
       if(typeof solCargar === "function") solCargar(true);
+      if(r.cambiar_clave && typeof usrForzarClave === "function") usrForzarClave(pin);
       return;
     }
     if(SB_ON && !r.red){ al.className = "alerta show err"; al.textContent = r.error || "Usuario o contraseña incorrectos."; return; }
@@ -1683,7 +1717,7 @@ async function entrar(){
   let loc = null;
   if(SB_ON){
     // Sin internet: solo entra quien ya inició sesión antes en este equipo, con la misma contraseña
-    const c = sbUsuariosNube().find(u => u.login === usuario || u.usuario === usuario);
+    const c = sbUsuariosNube().find(u => u.login === usuario || u.usuario === usuario || (u.correo && u.correo === usuario.toLowerCase()));
     if(c && await pinCoincide(c.usuario, pin, c.pinHash)) loc = c;
     if(!loc){
       al.className = "alerta show err";
@@ -1700,6 +1734,7 @@ async function entrar(){
     return;
   }
   SESION = { usuario:loc.usuario, nombre:loc.nombre, rol:loc.rol, token:"" };
+  sesionPermisos(loc);
   guardarConfigLocal(); abrirApp(); $("logPin").value = "";
   if(CFG.apiUrl){
     toast("Ingresó sin servidor: su trabajo se guarda en este dispositivo.", "");
@@ -1718,7 +1753,7 @@ const MODULOS = {
   cat:"Catálogo de clientes", sol:"Solicitudes del catálogo", ctl:"Control comercial", neg:"Mis negocios", age:"Agenda de citas"
 };
 function irTab(t){
-  if((t === "adm" || t === "cat" || t === "neg") && !esAdmin()) return;
+  if(typeof tabPermitida === "function" && !tabPermitida(t)) return toast("Su usuario no tiene permiso para este módulo.", "err");
   if(!MODULOS.hasOwnProperty(t)) t = "home";
   Object.keys(MODULOS).forEach(k => $("panel-" + k).classList.toggle("hidden", k !== t));
   $("navBar").classList.toggle("hidden", t === "home");
@@ -1745,8 +1780,10 @@ const SB = {
 };
 const SB_ON = !!(SB.url && SB.key);
 function sbCorreo(usuario){
-  const u = (AJUSTES_FABRICA.usuarios || []).find(x => x.usuario === usuario);
-  return (u && u.correo) ? u.correo : String(usuario || "");
+  usuario = String(usuario || "").trim();
+  if(usuario.includes("@")) return usuario.toLowerCase();
+  const u = (AJUSTES_FABRICA.usuarios || []).concat(sbUsuariosNube()).find(x => x.usuario === usuario && x.correo);
+  return (u && u.correo) ? u.correo : usuario;
 }
 function sbLeer(){ try{ return JSON.parse(localStorage.getItem(SB.ls) || "null"); }catch(e){ return null; } }
 function sbGuardar(s){ try{ s ? localStorage.setItem(SB.ls, JSON.stringify(s)) : localStorage.removeItem(SB.ls); }catch(e){} }
@@ -1843,11 +1880,13 @@ async function sbApi(action, data){
       // Permite entrar sin internet la próxima vez, con la misma contraseña
       const huella = await huellaFuerte(s.usuario, data.pin);
       const lista = sbUsuariosNube().filter(u => u.usuario !== s.usuario);
-      lista.push({ usuario:s.usuario, login:data.usuario, nombre:s.nombre, rol:s.rol, pinHash:huella });
+      lista.push({ usuario:s.usuario, login:data.usuario, nombre:s.nombre, rol:s.rol, pinHash:huella, correo:sbCorreo(data.usuario),
+                   perfil:s.perfil, empresas:s.empresas, permisos:s.permisos });
       localStorage.setItem(SB.lsUsuarios, JSON.stringify(lista));
     }catch(e){}
     sbRpc("aud_sesion", { i: { equipo: audEquipo() } }).catch(() => {});   // queda en la bitácora de auditoría
-    return { ok:true, usuario:s.usuario, nombre:s.nombre, rol:s.rol, token:r.j.access_token, config:s.config, version:"Supabase" };
+    return { ok:true, usuario:s.usuario, nombre:s.nombre, rol:s.rol, token:r.j.access_token, config:s.config, version:"Supabase",
+             perfil:s.perfil, empresas:s.empresas, permisos:s.permisos, cambiar_clave:!!s.cambiar_clave };
   }
   if(action === "listar")          return sbRpc("presu_listar", {});
   if(action === "guardar")         return sbRpc("presu_guardar", { proy:data.proyecto });
@@ -2453,7 +2492,7 @@ function migrarVersionAnterior(){
    ══════════════════════════════════════════════════════════════════════ */
 const CTL = { prov:[], mat:[], oc:[], gas:[], com:[], ven:[], cob:[], cai:[], fac:[], mov:[], cpb:[] };
 let CTL_VISTA = "resumen", CTL_MES = "", CTL_FICHA = null, CTL_FICHA_PEND = null, CTL_OC_LINEAS = [], CTL_CARGANDO = false;
-const CTL_CAT_GASTO = ["Mano de obra","Transporte","Combustible","Viáticos","Insumos","Herramientas","Alquiler","Servicios","Comisiones","Otros"];
+const CTL_CAT_GASTO = ["Materiales","Mano de obra","Transporte","Combustible","Viáticos","Insumos","Herramientas","Alquiler","Servicios","Comisiones","Otros"];
 const CTL_ESTADO_OC = ["Solicitada","Aprobada","Enviada","Recibida parcial","Recibida","Anulada"];
 const CTL_PILL = { "Solicitada":"st-sol","Aprobada":"st-apr","Enviada":"st-env","Recibida parcial":"st-par","Recibida":"st-ok","Anulada":"st-anu",
                    "Venta":"st-ven","Facturada":"st-fac","Cobrada":"st-ok","Cotización":"st-sol" };
@@ -2490,18 +2529,18 @@ async function ctlCargar(){
   if(CTL_CARGANDO) return; CTL_CARGANDO = true;
   $("ctlEstado").textContent = "Actualizando…";
   try{
-    const adm = esAdmin();
+    const adm = puedeP("ventas"), inv = puedeP("compras_inv");
     const [prov, mat, oc, gas, ven, com, cob, cai, fac, mov, cpb] = await Promise.all([
       ctlGet("ctl_proveedores", "&order=nombre.asc"),
       ctlGet("ctl_materiales", "&order=nombre.asc"),
       ctlGet("ctl_ordenes", "&order=creado.desc&limit=500"),
       ctlGet("ctl_gastos", "&order=fecha.desc&limit=1000"),
       ctlGet("ctl_ventas", "&order=fecha.desc"),
-      adm ? ctlGet("ctl_compras", "&order=fecha.desc&limit=1000") : [],
+      inv ? ctlGet("ctl_compras", "&order=fecha.desc&limit=1000") : [],
       adm ? ctlGet("ctl_cobros", "&order=fecha.desc") : [],
       adm ? ctlGet("ctl_cai", "&order=creado.desc") : [],
       adm ? ctlGet("ctl_facturas", "&order=fecha.desc&limit=1000") : [],
-      adm ? ctlGet("ctl_movimientos", "&order=id.desc&limit=2000") : [],
+      inv ? ctlGet("ctl_movimientos", "&order=id.desc&limit=2000") : [],
       adm ? ctlGet("ctl_comprobantes", "&order=numero.desc&limit=1000").catch(() => []) : []
     ]);
     Object.assign(CTL, { prov, mat, oc, gas, ven, com, cob, cai, fac, mov, cpb });
@@ -2532,9 +2571,11 @@ async function ctlBorrar(tabla, filtro){
 /* ---------- Cálculos ---------- */
 function ctlOcPorId(id){ return CTL.oc.find(o => o.id === id); }
 function ctlCostoProyecto(pid){
-  const gastos = CTL.gas.filter(g => g.proyecto_id === pid).reduce((s,g) => s + Number(g.monto), 0);
+  const gp = CTL.gas.filter(g => g.proyecto_id === pid);
+  const gastos = gp.filter(g => g.categoria !== "Materiales").reduce((s,g) => s + Number(g.monto), 0);
   const materiales = CTL.mov.filter(m => m.proyecto_id === pid && m.tipo === "salida")
-    .reduce((s,m) => s + Number(m.cantidad) * Number(m.costo_unit), 0);
+    .reduce((s,m) => s + Number(m.cantidad) * Number(m.costo_unit), 0) +
+    gp.filter(g => g.categoria === "Materiales").reduce((s,g) => s + Number(g.monto), 0);
   // Líneas de órdenes de compra sin material de inventario (servicios, cortes…) recibidas para el proyecto
   const otros = CTL.oc.filter(o => o.proyecto_id === pid && o.estado !== "Anulada").reduce((s,o) =>
     s + (o.lineas || []).filter(l => !l.material_id).reduce((t,l) => t + Number(l.recibido || 0) * Number(l.precio || 0), 0), 0);
@@ -2569,7 +2610,7 @@ function ctlCaiInfo(c){
 }
 function ctlAvisos(){
   const av = [];
-  if(esAdmin()){
+  if(puedeP("ventas")){
     CTL.cai.filter(c => c.activo).forEach(c => {
       const i = ctlCaiInfo(c);
       if(i.vencido) av.push({ t:"r", i:"⛔", h:"<b>CAI vencido</b> (" + escapeHtml(c.prefijo) + ") desde el " + cF(c.fecha_limite) + ". No puede usar más facturas de ese talonario." });
@@ -2591,7 +2632,7 @@ function ctlAvisos(){
   if(bajos.length) av.push({ t:"r", i:"📦", h:"<b>" + bajos.length + " material(es) bajo mínimo:</b> " + bajos.slice(0,4).map(m => escapeHtml(m.nombre) + " (" + cN(m.stock) + " " + escapeHtml(m.unidad) + ")").join(", ") + (bajos.length > 4 ? "…" : "") + "." });
   CTL.oc.filter(o => o.estado === "Enviada" && (Date.now() - new Date(o.fecha + "T12:00:00")) / 86400000 > 5)
     .slice(0,3).forEach(o => av.push({ t:"i", i:"🚚", h:"<b>" + escapeHtml(o.numero) + "</b> a " + escapeHtml(ctlProvNombre(o.proveedor_id)) + " lleva más de 5 días sin recibirse." }));
-  if(esAdmin()) CTL.ven.filter(v => v.estado !== "Anulada" && v.estado !== "Cobrada").map(v => ({ v, s:r2c(Number(v.total) - ctlCobrado(v.proyecto_id)) }))
+  if(puedeP("ventas")) CTL.ven.filter(v => v.estado !== "Anulada" && v.estado !== "Cobrada").map(v => ({ v, s:r2c(Number(v.total) - ctlCobrado(v.proyecto_id)) }))
     .filter(x => x.s > 0).sort((a,b) => b.s - a.s).slice(0,3)
     .forEach(x => av.push({ t:"i", i:"💰", h:"<b>" + escapeHtml(ctlNomProy(x.v.proyecto_id, true)) + "</b> tiene saldo de " + cL(x.s) + " por cobrar." }));
   return av;
@@ -2781,15 +2822,15 @@ function ctlVistaSeguimiento(){
       : '<span class="ctl-pill st-info">Vigente · ' + x.dias + ' días</span>';
     return '<tr><td><b>' + escapeHtml(p.numero || "s/n") + '</b><div class="muted small">' + escapeHtml(p.proyecto || "") + '</div></td>' +
       '<td>' + escapeHtml(p.cliente || "—") + (p.telefono ? '<div class="muted small">' + escapeHtml(p.telefono) + '</div>' : '') + '</td>' +
-      (esAdmin() ? '<td>' + escapeHtml(p.usuario || "") + '</td>' : '') +
+      (puedeP("proyectos_todos") ? '<td>' + escapeHtml(p.usuario || "") + '</td>' : '') +
       '<td>' + cF(p.fecha) + '<div class="muted small">vence ' + cF(x.vence) + '</div></td><td>' + est + firmaBadge(p.id).replace(/^ /, '<br>') + '</td>' +
       '<td class="r">' + cL(t) + '</td><td class="acc">' +
       '<button type="button" class="action-small detail" data-seg="ver" data-id="' + escapeHtml(p.id) + '">Ver</button>' +
       (p.telefono ? '<button type="button" class="action-small save" style="color:#fff" data-seg="wa" data-id="' + escapeHtml(p.id) + '">✆ Seguimiento</button>' : '') +
-      (x.firma && x.firma.estado === "Aceptada" && esAdmin() ? '<button type="button" class="action-small edit" data-seg="ficha" data-id="' + escapeHtml(p.id) + '">✔ Convertir</button>' : '') + '</td></tr>';
+      (x.firma && x.firma.estado === "Aceptada" && puedeP("ventas") ? '<button type="button" class="action-small edit" data-seg="ficha" data-id="' + escapeHtml(p.id) + '">✔ Convertir</button>' : '') + '</td></tr>';
   };
   const tabla = (titulo, arr, vacio) => '<div class="ctl-card"><h3>' + titulo + ' <span class="muted small">(' + arr.length + ')</span></h3>' +
-    (arr.length ? '<div class="table-wrap"><table class="ctl-t"><thead><tr><th>Cotización</th><th>Cliente</th>' + (esAdmin() ? '<th>Vendedor</th>' : '') +
+    (arr.length ? '<div class="table-wrap"><table class="ctl-t"><thead><tr><th>Cotización</th><th>Cliente</th>' + (puedeP("proyectos_todos") ? '<th>Vendedor</th>' : '') +
       '<th>Fecha</th><th>Estado</th><th class="r">Total</th><th></th></tr></thead><tbody>' + arr.map(fila).join("") + '</tbody></table></div>'
       : '<p class="muted" style="margin:0">' + vacio + '</p>') + '</div>';
   const monto = arr => cL(arr.reduce((s,x) => s + totalesDe(x.p).total, 0));
@@ -3020,15 +3061,21 @@ document.addEventListener("change", e => {
 /* ---------- Pintar ---------- */
 const CTL_VISTAS_ADMIN = [["resumen","Resumen"],["seguimiento","Seguimiento"],["ventas","Ventas y cobros"],["cxc","Por cobrar"],["gastos","Gastos"],["ordenes","Órdenes de compra"],["compras","Compras"],["inventario","Inventario"],["proveedores","Proveedores"],["sar","Facturación SAR"],["auditoria","🛡 Auditoría"]];
 const CTL_VISTAS_OPER  = [["seguimiento","Seguimiento de cotizaciones"],["gastos","Gastos de mis proyectos"],["ordenes","Órdenes de compra"],["inventario","Inventario"]];
+/* Pestañas de Control comercial según los permisos del usuario */
+function ctlVistasPermitidas(){
+  const req = { resumen: "ventas", ventas: "ventas", cxc: "ventas", sar: "ventas", compras: "compras_inv", proveedores: "compras_inv", auditoria: "auditoria" };
+  const nombres = { seguimiento: "Seguimiento de cotizaciones", gastos: puedeP("oc_gastos") ? "Gastos" : "Gastos de mis proyectos" };
+  return CTL_VISTAS_ADMIN.filter(v => !req[v[0]] || puedeP(req[v[0]])).map(v => [v[0], nombres[v[0]] && !puedeP("ventas") ? nombres[v[0]] : v[1]]);
+}
 function ctlPintar(){
-  const vistas = esAdmin() ? CTL_VISTAS_ADMIN : CTL_VISTAS_OPER;
+  const vistas = esAdmin() ? CTL_VISTAS_ADMIN : ctlVistasPermitidas();
   if(!vistas.some(v => v[0] === CTL_VISTA)) CTL_VISTA = vistas[0][0];
   const badge = { ordenes: CTL.oc.filter(o => o.estado === "Solicitada").length,
                   inventario: CTL.mat.filter(m => m.activo && Number(m.minimo) > 0 && Number(m.stock) <= Number(m.minimo)).length,
                   seguimiento: segLista().filter(x => x.dias <= 3 && !(x.firma && x.firma.estado === "Aceptada")).length,
-                  cxc: esAdmin() ? cxcLista().filter(x => x.atraso > 0).length : 0 };
+                  cxc: puedeP("ventas") ? cxcLista().filter(x => x.atraso > 0).length : 0 };
   $("ctlTabs").innerHTML = vistas.map(v => '<button type="button" data-ctl="' + v[0] + '" class="' + (v[0] === CTL_VISTA ? "on" : "") + '">' + v[1] +
-    (badge[v[0]] && (esAdmin() || v[0] === "inventario" || v[0] === "seguimiento") ? '<b>' + badge[v[0]] + '</b>' : "") + '</button>').join("");
+    (badge[v[0]] && (puedeP("ventas") || v[0] === "inventario" || v[0] === "seguimiento") ? '<b>' + badge[v[0]] + '</b>' : "") + '</button>').join("");
   $("ctlBtnOc").classList.toggle("hidden", false);
   const f = { resumen:ctlVistaResumen, ventas:ctlVistaVentas, gastos:ctlVistaGastos, ordenes:ctlVistaOrdenes, compras:ctlVistaCompras,
               inventario:ctlVistaInventario, proveedores:ctlVistaProveedores, sar:ctlVistaSar, auditoria:ctlVistaAuditoria, seguimiento:ctlVistaSeguimiento, cxc:ctlVistaCxc }[CTL_VISTA];
@@ -3096,14 +3143,14 @@ function ctlVistaVentas(){
 }
 function ctlVistaGastos(){
   const proy = $("ctlGProy") ? $("ctlGProy").value : "";
-  const lista = CTL.gas.filter(g => (!proy || g.proyecto_id === proy) && (esAdmin() ? ctlEnMes(g.fecha) || proy : true));
+  const lista = CTL.gas.filter(g => (!proy || g.proyecto_id === proy) && (puedeP("oc_gastos") ? ctlEnMes(g.fecha) || proy : true));
   const total = r2c(lista.reduce((s,g) => s + Number(g.monto), 0));
   const filas = lista.map(g => '<tr><td>' + cF(g.fecha) + '</td><td class="small">' + escapeHtml(ctlNomProy(g.proyecto_id, true)) + '</td><td>' + escapeHtml(g.categoria) + '</td><td>' + escapeHtml(g.descripcion) +
     (g.proveedor ? '<div class="muted small">' + escapeHtml(g.proveedor) + '</div>' : '') + '</td><td class="small muted">' + escapeHtml(g.comprobante || "—") + '</td><td class="r"><b>' + cL(g.monto) + '</b></td>' +
-    '<td class="acc">' + ((esAdmin() || g.usuario === SESION.usuario) ? '<button class="action-small edit" data-gasto="edit" data-id="' + g.id + '">Editar</button><button class="action-small del" data-gasto="del" data-id="' + g.id + '">✕</button>' : '') + '</td></tr>').join("") ||
+    '<td class="acc">' + ((puedeP("oc_gastos") || g.usuario === SESION.usuario) ? '<button class="action-small edit" data-gasto="edit" data-id="' + g.id + '">Editar</button><button class="action-small del" data-gasto="del" data-id="' + g.id + '">✕</button>' : '') + '</td></tr>').join("") ||
     '<tr><td colspan="7" class="muted" style="padding:18px">No hay gastos registrados con este filtro.</td></tr>';
-  return '<div class="ctl-acciones">' + (esAdmin() ? '<span>Período: ' + ctlSelMes() + '</span>' : '') +
-    '<select id="ctlGProy"><option value="">' + (esAdmin() ? "Todos los proyectos" : "Todos mis proyectos") + '</option>' +
+  return '<div class="ctl-acciones">' + (puedeP("oc_gastos") ? '<span>Período: ' + ctlSelMes() + '</span>' : '') +
+    '<select id="ctlGProy"><option value="">' + (puedeP("oc_gastos") ? "Todos los proyectos" : "Todos mis proyectos") + '</option>' +
     PROYECTOS.filter(p => !p.eliminado).map(p => '<option value="' + escapeHtml(p.id) + '"' + (p.id === proy ? " selected" : "") + '>' + escapeHtml(ctlNomProy(p.id)) + '</option>').join("") + '</select>' +
     '<button type="button" class="save" style="color:#fff" data-ctlacc="gasto">＋ Registrar gasto</button></div>' +
     '<div class="ctl-card"><h3>Gastos <span class="muted small">· ' + lista.length + ' registro(s) · total ' + cL(total) + '</span></h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Categoría</th><th>Detalle</th><th>Comprobante</th><th class="r">Monto</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>';
@@ -3119,17 +3166,17 @@ function ctlVistaOrdenes(){
   }).join("") || '<tr><td colspan="6" class="muted" style="padding:18px">No hay órdenes de compra con este filtro.</td></tr>';
   return '<div class="ctl-acciones"><select id="ctlOEst"><option value="abiertas"' + (est === "abiertas" ? " selected" : "") + '>Abiertas (por aprobar, enviar o recibir)</option><option value=""' + (est === "" ? " selected" : "") + '>Todas</option>' +
     CTL_ESTADO_OC.map(e => '<option' + (est === e ? " selected" : "") + '>' + e + '</option>').join("") + '</select>' +
-    '<button type="button" class="new" style="color:#fff" data-ctlacc="oc">＋ ' + (esAdmin() ? "Nueva orden de compra" : "Solicitar orden de compra") + '</button></div>' +
+    '<button type="button" class="new" style="color:#fff" data-ctlacc="oc">＋ ' + (puedeP("oc_gastos") ? "Nueva orden de compra" : "Solicitar orden de compra") + '</button></div>' +
     '<div class="ctl-card"><h3>Órdenes de compra</h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Orden</th><th>Proveedor</th><th>Proyecto</th><th>Estado</th><th class="r">Total</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div></div>';
 }
 function ctlBotonesOc(o){
   let b = '<button class="action-small edit" data-oc="ver" data-id="' + o.id + '">Ver</button>';
-  if(o.estado === "Solicitada" && (esAdmin() || o.usuario === SESION.usuario)) b += '<button class="action-small edit" data-oc="editar" data-id="' + o.id + '">Editar</button>';
-  if(!esAdmin()) return b;
+  if(o.estado === "Solicitada" && (puedeP("oc_gastos") || o.usuario === SESION.usuario)) b += '<button class="action-small edit" data-oc="editar" data-id="' + o.id + '">Editar</button>';
+  if(!puedeP("oc_gastos")) return b;
   if(o.estado === "Aprobada") b += '<button class="action-small edit" data-oc="editar" data-id="' + o.id + '">Editar</button>';
   if(o.estado === "Solicitada") b += '<button class="action-small dup" data-oc="aprobar" data-id="' + o.id + '">✔ Aprobar</button>';
   if(o.estado === "Aprobada") b += '<button class="action-small dup" data-oc="enviar" data-id="' + o.id + '">Marcar enviada</button>';
-  if(["Aprobada","Enviada","Recibida parcial"].includes(o.estado)) b += '<button class="action-small dup" data-oc="recibir" data-id="' + o.id + '">📦 Recibir</button>';
+  if(["Aprobada","Enviada","Recibida parcial"].includes(o.estado) && puedeP("compras_inv")) b += '<button class="action-small dup" data-oc="recibir" data-id="' + o.id + '">📦 Recibir</button>';
   if(["Solicitada","Aprobada","Enviada"].includes(o.estado)) b += '<button class="action-small del" data-oc="anular" data-id="' + o.id + '">Anular</button>';
   return b;
 }
@@ -3152,13 +3199,13 @@ function ctlVistaInventario(){
     const bajo = m.activo && Number(m.minimo) > 0 && Number(m.stock) <= Number(m.minimo);
     return '<tr class="' + (bajo ? "ctl-bajo" : "") + '"><td><b>' + escapeHtml(m.codigo) + '</b></td><td>' + escapeHtml(m.nombre) + '<div class="muted small">' + escapeHtml(m.categoria) + '</div></td><td>' + escapeHtml(m.unidad) + '</td>' +
       '<td class="r"><b>' + cN(m.stock, 3) + '</b>' + (bajo ? ' <span class="ctl-pill st-anu">Bajo</span>' : '') + '</td><td class="r">' + cN(m.minimo, 3) + '</td>' +
-      (esAdmin() ? '<td class="r">' + cL(m.costo) + '</td><td class="r">' + cL(Math.max(0, m.stock) * m.costo) + '</td><td class="acc"><button class="action-small edit" data-mat="mov" data-id="' + m.id + '">± Movimiento</button><button class="action-small edit" data-mat="kardex" data-id="' + m.id + '">Kárdex</button><button class="action-small edit" data-mat="edit" data-id="' + m.id + '">Editar</button></td>' : '') + '</tr>';
-  }).join("") || '<tr><td colspan="8" class="muted" style="padding:18px">No hay materiales registrados.' + (esAdmin() ? ' Use «＋ Material» o «Cargar materiales PVC».' : '') + '</td></tr>';
+      (puedeP("compras_inv") ? '<td class="r">' + cL(m.costo) + '</td><td class="r">' + cL(Math.max(0, m.stock) * m.costo) + '</td><td class="acc"><button class="action-small edit" data-mat="mov" data-id="' + m.id + '">± Movimiento</button><button class="action-small edit" data-mat="kardex" data-id="' + m.id + '">Kárdex</button><button class="action-small edit" data-mat="edit" data-id="' + m.id + '">Editar</button></td>' : '') + '</tr>';
+  }).join("") || '<tr><td colspan="8" class="muted" style="padding:18px">No hay materiales registrados.' + (puedeP("compras_inv") ? ' Use «＋ Material» o «Cargar materiales PVC».' : '') + '</td></tr>';
   const valor = r2c(CTL.mat.reduce((s,m) => s + Math.max(0, Number(m.stock)) * Number(m.costo), 0));
   return '<div class="ctl-acciones"><input id="ctlIBus" placeholder="Buscar código, material o categoría…" value="' + escapeHtml(q) + '">' +
-    (esAdmin() ? '<button type="button" class="save" style="color:#fff" data-ctlacc="material">＋ Material</button><button type="button" class="btn-outline" data-ctlacc="cargarPvc">⇩ Cargar materiales PVC</button>' : '') + '</div>' +
-    '<div class="ctl-card"><h3>Inventario de materiales' + (esAdmin() ? ' <span class="muted small">· valor ' + cL(valor) + '</span>' : '') + '</h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Código</th><th>Material</th><th>Unidad</th><th class="r">Existencia</th><th class="r">Mínimo</th>' +
-    (esAdmin() ? '<th class="r">Costo prom.</th><th class="r">Valor</th><th></th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table></div></div>';
+    (puedeP("compras_inv") ? '<button type="button" class="save" style="color:#fff" data-ctlacc="material">＋ Material</button><button type="button" class="btn-outline" data-ctlacc="cargarPvc">⇩ Cargar materiales PVC</button>' : '') + '</div>' +
+    '<div class="ctl-card"><h3>Inventario de materiales' + (puedeP("compras_inv") ? ' <span class="muted small">· valor ' + cL(valor) + '</span>' : '') + '</h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Código</th><th>Material</th><th>Unidad</th><th class="r">Existencia</th><th class="r">Mínimo</th>' +
+    (puedeP("compras_inv") ? '<th class="r">Costo prom.</th><th class="r">Valor</th><th></th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table></div></div>';
 }
 function ctlVistaProveedores(){
   const filas = CTL.prov.map(p => '<tr><td><b>' + escapeHtml(p.nombre) + '</b>' + (p.activo ? '' : ' <span class="ctl-pill st-anu">Inactivo</span>') + '</td><td>' + escapeHtml(p.rtn || "—") + '</td><td>' + escapeHtml(p.contacto || "—") + '</td><td>' + escapeHtml(p.telefono || "—") + '</td>' +
@@ -3216,7 +3263,7 @@ function ctlFormGasto(id, proyFijo){
   const proy = g ? g.proyecto_id : (proyFijo || "");
   ctlModal(g ? "Editar gasto" : "Registrar gasto",
     '<div class="form-grid ctl-form">' +
-      ctlCampo("cgProy", "Proyecto" + (esAdmin() ? "" : " *"), '<select id="cgProy">' + ctlOpcionesProy(proy, esAdmin()) + '</select>', true) +
+      ctlCampo("cgProy", "Proyecto" + (puedeP("oc_gastos") ? "" : " *"), '<select id="cgProy">' + ctlOpcionesProy(proy, puedeP("oc_gastos")) + '</select>', true) +
       ctlCampo("cgFecha", "Fecha", ctlIn("cgFecha", g ? g.fecha : todayISO(), 'type="date"')) +
       ctlCampo("cgCat", "Categoría", '<select id="cgCat">' + CTL_CAT_GASTO.map(c => '<option' + (g && g.categoria === c ? " selected" : "") + '>' + c + '</option>').join("") + '</select>') +
       ctlCampo("cgDesc", "Detalle *", ctlIn("cgDesc", g ? g.descripcion : "", 'maxlength="300" placeholder="Ej. Flete de materiales a la obra"'), true) +
@@ -3227,7 +3274,7 @@ function ctlFormGasto(id, proyFijo){
     [{ txt:"💾 Guardar gasto", fn: async () => {
       const fila = { proyecto_id: ctlVal("cgProy") || null, fecha: ctlVal("cgFecha") || todayISO(), categoria: ctlVal("cgCat"),
         descripcion: ctlVal("cgDesc"), proveedor: ctlVal("cgProv"), comprobante: ctlVal("cgComp"), monto: r2c(num(ctlVal("cgMonto"))) };
-      if(!esAdmin() && !fila.proyecto_id) return ctlAviso("Elija el proyecto del gasto.");
+      if(!puedeP("oc_gastos") && !fila.proyecto_id) return ctlAviso("Elija el proyecto del gasto.");
       if(!fila.descripcion) return ctlAviso("Escriba el detalle del gasto.");
       if(!(fila.monto > 0)) return ctlAviso("Escriba un monto mayor que cero.");
       try{ await ctlEscribir("ctl_gastos", fila, g ? "id=eq." + g.id : ""); cerrar("modalCtl"); toast("Gasto guardado.", "ok"); ctlCargar(); }
@@ -3245,17 +3292,17 @@ function ctlFormOc(id, base){
   base = base || {};
   CTL_OC_LINEAS = o ? JSON.parse(JSON.stringify(o.lineas || [])) : (base.lineas || [{ cantidad:1, precio:0 }]);
   const provs = CTL.prov.filter(p => p.activo || (o && p.id === o.proveedor_id));
-  ctlModal(o ? "Editar " + o.numero : (esAdmin() ? "Nueva orden de compra" : "Solicitar orden de compra"),
-    (!provs.length && esAdmin() ? '<div class="note warning" style="margin-bottom:10px">Todavía no hay proveedores. Regístrelos en la pestaña Proveedores.</div>' : '') +
+  ctlModal(o ? "Editar " + o.numero : (puedeP("oc_gastos") ? "Nueva orden de compra" : "Solicitar orden de compra"),
+    (!provs.length && puedeP("oc_gastos") ? '<div class="note warning" style="margin-bottom:10px">Todavía no hay proveedores. Regístrelos en la pestaña Proveedores.</div>' : '') +
     '<div class="form-grid ctl-form">' +
       ctlCampo("coProv", "Proveedor", '<select id="coProv"><option value="">— Por definir —</option>' + provs.map(p => '<option value="' + p.id + '"' + (o && o.proveedor_id === p.id ? " selected" : "") + '>' + escapeHtml(p.nombre) + '</option>').join("") + '</select>') +
-      ctlCampo("coProy", "Proyecto o cotización" + (esAdmin() ? "" : " *"), '<select id="coProy">' + ctlOpcionesProy(o ? o.proyecto_id : (base.proyecto_id || ""), esAdmin()).replace("Sin proyecto (gasto general)", "Sin proyecto (para bodega)") + '</select>') +
+      ctlCampo("coProy", "Proyecto o cotización" + (puedeP("oc_gastos") ? "" : " *"), '<select id="coProy">' + ctlOpcionesProy(o ? o.proyecto_id : (base.proyecto_id || ""), puedeP("oc_gastos")).replace("Sin proyecto (gasto general)", "Sin proyecto (para bodega)") + '</select>') +
       ctlCampo("coEntrega", "Fecha de entrega", ctlIn("coEntrega", o ? o.entrega : "", 'type="date"')) +
       ctlCampo("coIsv", "ISV", '<select id="coIsv">' + [15,18,0].map(v => '<option value="' + v + '"' + ((o ? Number(o.isv_pct) : 15) === v ? " selected" : "") + '>' + (v ? v + "%" : "Exento") + '</option>').join("") + '</select>') +
       ctlCampo("coCond", "Condiciones", '<textarea id="coCond" rows="2" maxlength="600" placeholder="Forma de pago, lugar de entrega…">' + escapeHtml(o ? o.condiciones : ("Entregar con factura a nombre de " + RAZON_SOCIAL + ", RTN " + CFG.rtn + ".")) + '</textarea>', true) +
     '</div><div class="doc-sub" style="margin-top:14px">Materiales</div><div class="table-wrap"><table class="ctl-t ctl-lineas"><thead><tr><th style="width:30%">Material de inventario</th><th>Descripción</th><th style="width:90px">Cant.</th><th style="width:90px">Unidad</th><th style="width:110px">Precio</th><th class="r" style="width:110px">Importe</th><th></th></tr></thead><tbody id="coLineas"></tbody></table></div>' +
     '<button type="button" class="btn-outline" id="coAgregar" style="margin-top:8px">＋ Agregar línea</button><div class="ctl-tot" id="coTotales"></div>',
-    [{ txt: o ? "💾 Guardar cambios" : (esAdmin() ? "💾 Crear orden" : "📨 Enviar solicitud"), cls:"new", fn: () => ctlGuardarOc(o) }]);
+    [{ txt: o ? "💾 Guardar cambios" : (puedeP("oc_gastos") ? "💾 Crear orden" : "📨 Enviar solicitud"), cls:"new", fn: () => ctlGuardarOc(o) }]);
   ctlPintarLineasOc();
   $("coAgregar").onclick = () => { ctlLeerLineasOc(); CTL_OC_LINEAS.push({ cantidad:1, precio:0 }); ctlPintarLineasOc(); };
   $("coIsv").onchange = ctlTotalesOc;
@@ -3300,14 +3347,14 @@ async function ctlGuardarOc(o){
   const lineas = ctlLeerLineasOc().filter(l => l.descripcion && l.cantidad > 0);
   if(!lineas.length) return ctlAviso("Agregue al menos un material con descripción y cantidad.");
   const proy = ctlVal("coProy") || null;
-  if(!esAdmin() && !proy) return ctlAviso("Elija el proyecto para el que pide los materiales.");
+  if(!puedeP("oc_gastos") && !proy) return ctlAviso("Elija el proyecto para el que pide los materiales.");
   const fila = { proveedor_id: ctlVal("coProv") || null, proyecto_id: proy, entrega: ctlVal("coEntrega") || null,
     isv_pct: Number(ctlVal("coIsv")), condiciones: ctlVal("coCond"), lineas: lineas.map(l => Object.assign({ recibido: 0 }, l)) };
-  if(!o) fila.estado = esAdmin() ? "Aprobada" : "Solicitada";
+  if(!o) fila.estado = puedeP("oc_gastos") ? "Aprobada" : "Solicitada";
   try{
     await ctlEscribir("ctl_ordenes", fila, o ? "id=eq." + o.id : "");
     cerrar("modalCtl");
-    toast(o ? "Orden actualizada." : (esAdmin() ? "Orden de compra creada." : "Solicitud enviada al administrador."), "ok");
+    toast(o ? "Orden actualizada." : (puedeP("oc_gastos") ? "Orden de compra creada." : "Solicitud enviada al administrador."), "ok");
     CTL_VISTA = "ordenes"; await ctlCargar();
   }catch(e){ ctlAviso("No se pudo guardar: " + e.message); }
 }
@@ -3384,6 +3431,93 @@ function ctlOcDesdePvc(){
   if(!lineas.length) return toast("El cálculo no tiene materiales por comprar.", "err");
   const ir = () => ctlFormOc(null, { proyecto_id: ACTUAL, lineas });
   if(!CTL.prov.length && !CTL.mat.length) ctlCargar().then(ir); else ir();
+}
+
+
+/* ══════════ v13.2 · MATERIALES DEL CÁLCULO PVC → COSTO REAL DEL PROYECTO ══════════
+   Un clic: lo que salió en «Calcular materiales» se registra como costo del proyecto.
+   - Material que existe en el inventario → salida de inventario (descuenta existencia, toma el costo promedio).
+   - Material que no está en el inventario → un gasto de categoría «Materiales».
+   Queda marcado con la nota «Cálculo PVC» para no pasarlo dos veces. */
+const MATC_NOTA = "Cálculo PVC";
+function ctlMatCalculo(p){
+  if(!p || !p.pvc || !(Number(p.pvc.costo) > 0)) return [];
+  const l = Array.isArray(p.pvc.materiales) ? p.pvc.materiales.filter(m => Number(m.cantidad) > 0 && Number(m.costo) > 0) : [];
+  if(l.length) return l;
+  return [{ id: "", nombre: "Materiales del cálculo PVC", unidad: "global", cantidad: 1, costo: r2c(Number(p.pvc.costo)) }];  // proyectos calculados antes de la 13.2
+}
+function ctlMatYaPasado(pid){
+  return CTL.gas.some(g => g.proyecto_id === pid && String(g.descripcion || "").startsWith(MATC_NOTA)) ||
+         CTL.mov.some(m => m.proyecto_id === pid && String(m.nota || "").startsWith(MATC_NOTA));
+}
+function ctlMatInventario(m){
+  if(!m.id && !m.nombre) return null;
+  const cod = "PVC-" + String(m.id || "").toUpperCase().slice(0, 30), nom = String(m.nombre || "").toLowerCase();
+  return CTL.mat.find(x => x.activo !== false && ((m.id && x.codigo === cod) || x.nombre.toLowerCase() === nom)) || null;
+}
+function ctlAvisoMatCosto(pid, v, c){
+  const p = ctlProy(pid), l = ctlMatCalculo(p);
+  if(!l.length || (v && v.estado === "Anulada")) return "";
+  const tot = r2c(l.reduce((s,m) => s + Number(m.costo), 0));
+  if(ctlMatYaPasado(pid)) return '<div class="note" style="margin-top:12px">📐 Los materiales del cálculo PVC ya están en el costo del proyecto.</div>';
+  return '<div class="note warning matc-aviso" style="margin-top:12px"><div><b>📐 Materiales del cálculo: ' + cL(tot) + '</b> — todavía no están en el costo real' +
+    (c.materiales > 0 ? ' (ya hay ' + cL(c.materiales) + ' en materiales de órdenes de compra o inventario: pase solo lo que falte)' : ', por eso la utilidad se ve más alta de lo que es') + '.</div>' +
+    '<button type="button" class="save" style="color:#fff" data-fx="matcosto">Pasar al costo</button></div>';
+}
+function ctlFormMatCosto(pid){
+  const p = ctlProy(pid), l = ctlMatCalculo(p);
+  if(!l.length) return toast("Este proyecto no tiene cálculo de materiales. Ábralo en «Cálculo de materiales PVC» y presione Calcular.", "err");
+  const inv = puedeP("compras_inv");
+  const usados = new Set(CTL.mov.filter(m => m.proyecto_id === pid && m.tipo === "salida").map(m => m.material_id));
+  const filas = l.map(m => {
+    const im = inv ? ctlMatInventario(m) : null, ya = im && usados.has(im.id);
+    const cu = Number(m.cantidad) > 0 ? Number(m.costo) / Number(m.cantidad) : 0;
+    const costoInv = im && Number(im.costo) > 0 ? r2c(Number(im.costo) * Number(m.cantidad)) : r2c(m.costo);
+    return { m, im, ya, cu, costoInv };
+  });
+  const dest = f => f.im ? '<select class="matc-de" data-i="' + filas.indexOf(f) + '"><option value="inv">Sale del inventario (hay ' + cN(f.im.stock, 2) + ')</option><option value="gasto"' + (Number(f.im.stock) >= Number(f.m.cantidad) ? '' : ' selected') + '>Gasto (lo compró aparte)</option></select>'
+                         : '<span class="muted small">Gasto de materiales</span>';
+  ctlModal("📐 Pasar materiales al costo · " + (p.numero || p.proyecto || ""),
+    '<div class="muted" style="margin-bottom:10px">Materiales que salieron en <b>Calcular materiales</b>. Marque los que sí usó en este proyecto y pulse <b>Registrar costo</b>.</div>' +
+    '<div class="table-wrap"><table class="ctl-t matc-t"><thead><tr><th></th><th>Material</th><th class="r">Cantidad</th><th class="r">Costo</th><th>¿De dónde sale?</th></tr></thead><tbody>' +
+    filas.map((f, i) => '<tr' + (f.ya ? ' class="muted"' : '') + '><td><input type="checkbox" class="matc-ck" data-i="' + i + '"' + (f.ya ? '' : ' checked') + '></td><td style="text-align:left">' + escapeHtml(f.m.nombre) +
+      (f.ya ? '<div class="small">Ya tiene salidas de inventario en este proyecto</div>' : '') + '</td><td class="r">' + cN(f.m.cantidad, 2) + ' <span class="muted small">' + escapeHtml(String(f.m.unidad || "").split("/").pop().trim()) + '</span></td>' +
+      '<td class="r matc-c" data-i="' + i + '">' + cL(f.im ? f.costoInv : f.m.costo) + '</td><td>' + dest(f) + '</td></tr>').join("") +
+    '</tbody><tfoot><tr><td></td><td style="text-align:left"><b>Total al costo</b></td><td></td><td class="r"><b id="matcTot"></b></td><td></td></tr></tfoot></table></div>' +
+    '<div class="form-grid ctl-form" style="margin-top:10px">' + ctlCampo("matcFecha", "Fecha", ctlIn("matcFecha", todayISO(), 'type="date"')) + '</div>' +
+    '<div class="note" style="margin-top:10px">' + (inv ? 'Lo que <b>sale del inventario</b> descuenta la existencia y usa el costo promedio de la bodega. ' : '') +
+      'Lo demás queda como un <b>gasto de «Materiales»</b> del proyecto. Si ya compró algo con orden de compra para este proyecto, desmárquelo para no contarlo dos veces.</div>',
+    [{ txt: "✔ Registrar costo", cls: "save", fn: async () => {
+      const sel = filas.map((f, i) => ({ f, i, ck: document.querySelector('.matc-ck[data-i="' + i + '"]').checked,
+        de: (document.querySelector('.matc-de[data-i="' + i + '"]') || {}).value || "gasto" })).filter(x => x.ck);
+      if(!sel.length) return ctlAviso("Marque al menos un material.");
+      const fecha = ctlVal("matcFecha") || todayISO(), ref = MATC_NOTA + " · " + (p.numero || p.proyecto || "");
+      const sinStock = sel.filter(x => x.de === "inv" && Number(x.f.m.cantidad) > Number(x.f.im.stock));
+      if(sinStock.length && !confirm("No hay existencia suficiente de: " + sinStock.map(x => x.f.m.nombre).join(", ") + ". ¿Registrar la salida de todos modos?")) return;
+      try{
+        for(const x of sel.filter(x => x.de === "inv"))
+          await ctlEscribir("ctl_movimientos", { material_id: x.f.im.id, tipo: "salida", cantidad: Number(x.f.m.cantidad),
+            costo_unit: Number(x.f.im.costo) > 0 ? 0 : Math.round(x.f.cu * 10000) / 10000, proyecto_id: pid, fecha, nota: ref });   // 0 = costo promedio de la bodega
+        const g = sel.filter(x => x.de !== "inv");
+        if(g.length){
+          const monto = r2c(g.reduce((s, x) => s + Number(x.f.m.costo), 0));
+          const desc = (ref + ": " + g.map(x => x.f.m.nombre + " " + cN(x.f.m.cantidad, 2)).join(", ")).slice(0, 300);
+          await ctlEscribir("ctl_gastos", { proyecto_id: pid, fecha, categoria: "Materiales", descripcion: desc, proveedor: "", comprobante: "", monto });
+        }
+        cerrar("modalCtl"); toast("✔ Materiales registrados en el costo del proyecto.", "ok");
+        await ctlCargar(); ctlFicha(pid);
+      }catch(e){ ctlAviso("No se pudo registrar: " + e.message); }
+    } }]);
+  const total = () => {
+    let t = 0;
+    filas.forEach((f, i) => {
+      const de = (document.querySelector('.matc-de[data-i="' + i + '"]') || {}).value || "gasto", v = de === "inv" ? f.costoInv : Number(f.m.costo);
+      document.querySelector('.matc-c[data-i="' + i + '"]').textContent = cL(v);
+      if(document.querySelector('.matc-ck[data-i="' + i + '"]').checked) t += v;
+    });
+    $("matcTot").textContent = cL(t);
+  };
+  $("ctlMCuerpo").addEventListener("change", total); total();
 }
 
 /* ---------- Ventas, cobros y ficha del proyecto ---------- */
@@ -3475,7 +3609,7 @@ async function ctlAnularVenta(pid){
 function ctlFicha(pid){
   const p = ctlProy(pid); if(!p) return toast("El proyecto no está disponible en este equipo.", "err");
   CTL_FICHA = pid;
-  const adm = esAdmin(), v = ctlVenta(pid), c = ctlCostoProyecto(pid), est = ctlEstadoProyecto(pid);
+  const adm = puedeP("ventas"), v = ctlVenta(pid), c = ctlCostoProyecto(pid), est = ctlEstadoProyecto(pid);
   const base = ctlBaseVenta(pid), util = r2c(base - c.total);
   const pres = v && (v.costo_mat_pres != null || v.costo_otros_pres != null) ? { mat: Number(v.costo_mat_pres || 0), otros: Number(v.costo_otros_pres || 0) } : null;
   const etapas = ["Cotización","Venta","Facturada","Cobrada"], idx = v && v.estado === "Anulada" ? -1 : etapas.indexOf(est);
@@ -3499,7 +3633,7 @@ function ctlFicha(pid){
       '<div><small>Gastos</small><b>' + cL(c.gastos) + '</b><span class="muted small">' + (pres ? 'presup. ' + cL(pres.otros) : gastos.length + ' gasto(s)') + '</span></div>' +
       '<div class="' + (util >= 0 ? "pos" : "neg") + '"><small>Utilidad</small><b>' + cL(util) + '</b><span class="small"><b>Margen ' + (base > 0 ? Math.round(util / base * 100) : 0) + '%</b>' + (pres ? ' · presup. ' + (base > 0 ? Math.round((base - pres.mat - pres.otros) / base * 100) : 0) + '%' : '') + '</span></div></div>' +
       '<div class="ctl-stack"><i style="width:' + pct(c.materiales) + '%;background:#ff8a1f"></i><i style="width:' + pct(c.gastos) + '%;background:#e9b949"></i><i style="width:' + pct(Math.max(0, util)) + '%;background:#1da85a"></i></div>' +
-      '<div class="ctl-legend"><span><i style="background:#ff8a1f"></i>Materiales</span><span><i style="background:#e9b949"></i>Gastos</span><span><i style="background:#1da85a"></i>Utilidad</span></div>' + ctlTablaPresupuesto(pid, base, c, pres) : '') +
+      '<div class="ctl-legend"><span><i style="background:#ff8a1f"></i>Materiales</span><span><i style="background:#e9b949"></i>Gastos</span><span><i style="background:#1da85a"></i>Utilidad</span></div>' + ctlTablaPresupuesto(pid, base, c, pres) + ctlAvisoMatCosto(pid, v, c) : '') +
     '<div class="ctl-grid2" style="margin-top:14px"><div class="ctl-card"><h3>Gastos del proyecto</h3><div class="table-wrap"><table class="ctl-t"><thead><tr><th>Fecha</th><th>Categoría</th><th>Detalle</th><th class="r">Monto</th><th></th></tr></thead><tbody>' +
       (gastos.map(g => '<tr><td>' + cF(g.fecha) + '</td><td>' + escapeHtml(g.categoria) + '</td><td>' + escapeHtml(g.descripcion) + (g.comprobante ? '<div class="muted small">' + escapeHtml(g.comprobante) + '</div>' : '') + '</td><td class="r">' + cL(g.monto) + '</td><td class="acc">' +
         ((adm || g.usuario === SESION.usuario) ? '<button class="action-small edit" data-gasto="edit" data-id="' + g.id + '">Editar</button>' : '') + '</td></tr>').join("") || '<tr><td colspan="5" class="muted">Sin gastos registrados.</td></tr>') +
@@ -3796,7 +3930,7 @@ function ctlEventos(){
     const fx = t.closest("[data-fx]");
     if(fx){ const pid = CTL_FICHA;
       ({ gasto: () => ctlFormGasto(null, pid), oc: () => ctlFormOc(null, { proyecto_id: pid }), venta: () => ctlConvertirVenta(pid), presupuesto: () => ctlFormPresupuesto(pid, false),
-         factura: () => ctlFormFactura(pid), cobro: () => ctlFormCobro(pid), anular: () => ctlAnularVenta(pid) })[fx.dataset.fx](); return; }
+         factura: () => ctlFormFactura(pid), cobro: () => ctlFormCobro(pid), anular: () => ctlAnularVenta(pid), matcosto: () => ctlFormMatCosto(pid) })[fx.dataset.fx](); return; }
     const fi = t.closest("[data-ficha]"); if(fi && !t.closest("button")) ctlFicha(fi.dataset.ficha);
   };
   cuerpo.addEventListener("click", acciones);
@@ -4008,7 +4142,7 @@ function duplicarProyecto(id){
   toast("Copia creada. Guárdela para asignarle número.", "ok");
 }
 async function eliminarProyecto(id){
-  if(!esAdmin()) return toast("Solo el administrador puede eliminar proyectos.", "err");
+  if(!puedeP("eliminar")) return toast("Su usuario no tiene permiso para eliminar proyectos.", "err");
   const p = PROYECTOS.find(x => x.id === id);
   if(!p) return;
   if(!confirm("¿Enviar «" + (p.numero || p.proyecto) + "» a la papelera? Podrá restaurarlo durante 90 días.")) return;
@@ -4131,7 +4265,7 @@ function cpbAbrir(pid){
   return cpbFormEmitir(pid);
 }
 function cpbFormEmitir(pid){
-  if(!esAdmin()) return toast("Solo el administrador emite comprobantes.", "err");
+  if(!puedeP("ventas")) return toast("Su usuario no tiene permiso de ventas.", "err");
   const v = ctlVenta(pid), p = ctlProy(pid);
   if(!v || v.estado === "Anulada") return toast("Primero convierta la cotización en venta.", "err");
   if(cpbDe(pid)) return cpbVer(cpbDe(pid).id);
@@ -4226,7 +4360,7 @@ function facModoTarjeta(){
           '<button type="button" class="btn-outline" data-facmodo="on">Activar modo autoimpresor</button>') + '</div>';
 }
 function facModoForm(activar){
-  if(!esAdmin()) return;
+  if(!puedeP("configuracion")) return toast("Su usuario no tiene permiso de configuración.", "err");
   if(!activar){
     if(!confirm("¿Volver a la modalidad de talonario de imprenta? Las facturas ya no se imprimirán desde el sistema.")) return;
     return sbRpc("ctl_modo_autoimpresor", { d: { activar: false } }).then(r => {
@@ -4277,7 +4411,7 @@ async function negGetTodo(tabla, extra){
   return out;
 }
 async function negCargar(){
-  if(!esAdmin()) return;
+  if(!puedeP("negocios")) return;
   if(!SB_ON || !SESION.token){ $("negCuerpo").innerHTML = '<p class="muted" style="padding:20px">Mis negocios necesita la conexión con la nube.</p>'; return; }
   if(NEG.cargando) return; NEG.cargando = true;
   $("negEstado").textContent = "Actualizando…";
@@ -4650,7 +4784,7 @@ function agePintar(){
     : AGE.vista === "dia" ? ageDiaTxt(d).replace(/^./, x => x.toUpperCase()) : "Próximas citas";
   document.querySelectorAll("#ageVistas [data-agev]").forEach(b => b.classList.toggle("on", b.dataset.agev === AGE.vista));
   const sel = $("agePersona");
-  if(esAdmin()){ sel.classList.remove("hidden");
+  if(puedeP("agenda_todas")){ sel.classList.remove("hidden");
     sel.innerHTML = '<option value="">Todas las personas</option>' + usuariosLocales().map(u => '<option value="' + escapeHtml(u.usuario) + '"' + (u.usuario === AGE.persona ? " selected" : "") + '>' + escapeHtml(u.nombre) + '</option>').join("");
   }else sel.classList.add("hidden");
   $("ageNotif").classList.toggle("hidden", !("Notification" in window) || Notification.permission !== "default");
@@ -4663,7 +4797,7 @@ function ageChip(c, estilo){
   const col = AGE_TIPOS[c.tipo] || "#62758c";
   return '<button type="button" class="age-ev' + (ageActiva(c) ? "" : " off") + '" data-cita="' + c.id + '" style="--c:' + col + (estilo ? ";" + estilo : "") + '">' +
     '<b>' + escapeHtml(String(c.hora).slice(0, 5)) + ' ' + escapeHtml(c.tipo) + '</b> · ' + escapeHtml(c.cliente || "—") +
-    (esAdmin() && !AGE.persona ? '<small>' + escapeHtml(ageNombre(c.asignado)) + '</small>' : '') + '</button>';
+    (puedeP("agenda_todas") && !AGE.persona ? '<small>' + escapeHtml(ageNombre(c.asignado)) + '</small>' : '') + '</button>';
 }
 function ageVistaSemana(){
   const ini = ageLunes(AGE.dia || todayISO()), dias = [...Array(7)].map((_, i) => ageSumar(ini, i)), cs = ageVisibles().filter(c => c.fecha >= dias[0] && c.fecha <= dias[6]);
@@ -4698,7 +4832,7 @@ function ageVistaLista(){
   const dias = [...new Set(cs.map(c => c.fecha))];
   return dias.map(d => '<div class="ctl-card age-dia"><h3>' + escapeHtml(ageDiaTxt(d)) + '</h3>' + cs.filter(c => c.fecha === d).map(c =>
     '<button type="button" class="age-it' + (ageActiva(c) ? "" : " off") + '" data-cita="' + c.id + '" style="--c:' + (AGE_TIPOS[c.tipo] || "#62758c") + '"><span class="hr">' + ageHora(c.hora) + '</span>' +
-    '<span class="tx"><b>' + escapeHtml(c.tipo) + '</b> · ' + escapeHtml(c.cliente || "—") + '<small>' + escapeHtml([c.direccion, c.notas].filter(Boolean).join(" · ") || ageHora(c.hora) + " a " + ageHoraFin(c)) + (esAdmin() ? ' · ' + escapeHtml(ageNombre(c.asignado)) : '') + '</small></span>' +
+    '<span class="tx"><b>' + escapeHtml(c.tipo) + '</b> · ' + escapeHtml(c.cliente || "—") + '<small>' + escapeHtml([c.direccion, c.notas].filter(Boolean).join(" · ") || ageHora(c.hora) + " a " + ageHoraFin(c)) + (puedeP("agenda_todas") ? ' · ' + escapeHtml(ageNombre(c.asignado)) : '') + '</small></span>' +
     '<span class="ctl-pill ' + ageEstadoCls(c.estado) + '">' + escapeHtml(c.estado) + '</span></button>').join("") + '</div>').join("");
 }
 function ageEstadoCls(e){ return { "Programada": "st-env", "Confirmada": "st-ok", "Realizada": "st-ok", "Cancelada": "st-anu", "No asistió": "st-anu" }[e] || ""; }
@@ -4725,7 +4859,7 @@ function ageVer(id){
       (ageActiva(c) ? '<button type="button" data-ageacc="Realizada">✅ Realizada</button><button type="button" data-ageacc="No asistió">No asistió</button><button type="button" data-ageacc="Cancelada">✖ Cancelar cita</button>' : '<button type="button" data-ageacc="Programada">↺ Volver a programada</button>') +
       (p ? '<button type="button" data-ageacc="proy">Ver proyecto</button>' : '') +
     '</div>',
-    [].concat(esAdmin() ? [{ txt: "Eliminar", cls: "btn-red", fn: async () => {
+    [].concat(puedeP("agenda_todas") ? [{ txt: "Eliminar", cls: "btn-red", fn: async () => {
       if(!confirm("¿Eliminar esta cita? Queda registrada en la auditoría.")) return;
       try{ await ctlBorrar("age_citas", "id=eq." + c.id); }catch(e){ return ctlAviso("No se pudo eliminar: " + e.message); }
       cerrar("modalCtl"); toast("Cita eliminada.", "ok"); ageCargar(true); } }] : [],
@@ -4741,7 +4875,7 @@ async function ageAccion(c, a){
   if(a === "wa"){ abrirWa(c.telefono, ageTextoCliente(c)); try{ await ctlEscribir("age_citas", { cliente_avisado: new Date().toISOString() }, "id=eq." + c.id); c.cliente_avisado = new Date().toISOString(); }catch(e){} return; }
   if(a === "ics") return ageIcs(c);
   if(a === "gcal") return window.open(ageGcal(c), "_blank");
-  if(a === "proy"){ cerrar("modalCtl"); return (esAdmin() && typeof ctlFicha === "function") ? (ctlAsegurar().then(() => ctlFicha(c.proyecto_id))) : editarProyecto(c.proyecto_id); }
+  if(a === "proy"){ cerrar("modalCtl"); return (puedeP("ventas") && typeof ctlFicha === "function") ? (ctlAsegurar().then(() => ctlFicha(c.proyecto_id))) : editarProyecto(c.proyecto_id); }
   if(AGE_ESTADOS.includes(a)){
     try{ await ctlEscribir("age_citas", { estado: a }, "id=eq." + c.id); }catch(e){ return ctlAviso("No se pudo cambiar: " + e.message); }
     cerrar("modalCtl"); toast("Cita: " + a.toLowerCase() + ".", "ok"); ageCargar(true);
@@ -4831,7 +4965,7 @@ function ageChoques(f, idPropio){
 
 /* ---------- Recordar al cliente (citas de mañana) ---------- */
 function ageRecordarHoy(){
-  const m = ageSumar(todayISO(), 1), l = AGE.citas.filter(c => c.fecha === m && ageActiva(c) && c.recordar_cliente && c.telefono && (esAdmin() || ageMias(c) || c.creado_por === SESION.usuario));
+  const m = ageSumar(todayISO(), 1), l = AGE.citas.filter(c => c.fecha === m && ageActiva(c) && c.recordar_cliente && c.telefono && (puedeP("agenda_todas") || ageMias(c) || c.creado_por === SESION.usuario));
   ctlModal("Recordar a los clientes · citas de mañana",
     (l.length ? '<p class="muted small" style="margin:0 0 10px">Toque cada botón: abre WhatsApp con el mensaje listo. Queda marcado como avisado.</p>' + l.map(c =>
       '<div class="age-rec"><div><b>' + ageHora(c.hora) + ' · ' + escapeHtml(c.tipo) + '</b> · ' + escapeHtml(c.cliente) + '<small>' + escapeHtml(c.telefono) + (c.cliente_avisado ? ' · avisado ✔' : '') + '</small></div>' +
@@ -4877,11 +5011,11 @@ async function ageActivarNotif(){
 }
 function ageAvisoInicio(){
   const a = $("ageAviso"); if(!a) return;
-  const h = todayISO(), hoy = AGE.citas.filter(c => c.fecha === h && ageActiva(c) && (ageMias(c) || (esAdmin() && !AGE.persona))), m = AGE.citas.filter(c => c.fecha === ageSumar(h, 1) && ageActiva(c) && c.recordar_cliente && c.telefono && !c.cliente_avisado && (esAdmin() || ageMias(c) || c.creado_por === SESION.usuario));
+  const h = todayISO(), hoy = AGE.citas.filter(c => c.fecha === h && ageActiva(c) && (ageMias(c) || (puedeP("agenda_todas") && !AGE.persona))), m = AGE.citas.filter(c => c.fecha === ageSumar(h, 1) && ageActiva(c) && c.recordar_cliente && c.telefono && !c.cliente_avisado && (puedeP("agenda_todas") || ageMias(c) || c.creado_por === SESION.usuario));
   if(!hoy.length && !m.length){ a.classList.add("hidden"); return; }
   a.classList.remove("hidden");
   const prox = hoy.filter(c => ageInicio(c).getTime() > Date.now())[0];
-  a.innerHTML = '<span class="ic">📅</span><div><b>' + (hoy.length ? (esAdmin() ? "Hoy hay " : "Hoy tiene ") + hoy.length + (hoy.length === 1 ? " cita" : " citas") : "Sin citas hoy") + '</b>' +
+  a.innerHTML = '<span class="ic">📅</span><div><b>' + (hoy.length ? (puedeP("agenda_todas") ? "Hoy hay " : "Hoy tiene ") + hoy.length + (hoy.length === 1 ? " cita" : " citas") : "Sin citas hoy") + '</b>' +
     (prox ? '<small>Próxima: ' + ageHora(prox.hora) + ' · ' + escapeHtml(prox.tipo) + ' · ' + escapeHtml(prox.cliente || "") + '</small>' : '') +
     (m.length ? '<small>' + m.length + (m.length === 1 ? " cliente por recordar" : " clientes por recordar") + ' para mañana</small>' : '') + '</div><span class="go">Ver agenda ↗</span>';
 }
@@ -4926,6 +5060,258 @@ function ageMover(n){
   ageCargar();
 }
 
+/* ══════════ v13.0 · USUARIOS, EMPRESAS Y PERMISOS ══════════ */
+const EMPRESAS = [["vidrieria","Vitra House"],["muebles","Muebles Zacapa"]];
+const PERMISOS = [
+  ["Cotizar", [["cotizar","Cotización Vitra / presupuesto Muebles"],["pvc","Cálculo de materiales PVC"],["proyectos_todos","Ver y trabajar los proyectos de todos (si no, solo los suyos)"],["eliminar","Eliminar proyectos"]]],
+  ["Ventas", [["ventas","Convertir en venta, facturar, cobrar, comprobantes y Facturación SAR"],["oc_gastos","Todas las órdenes de compra y gastos (aprobar); los suyos siempre"],["compras_inv","Compras, inventario, materiales y proveedores"]]],
+  ["Otros", [["agenda_todas","Agenda: ver y manejar las citas de todos (si no, solo las suyas)"],["catalogo","Catálogo de clientes y solicitudes"],["negocios","Mis negocios"],["auditoria","Auditoría"],["configuracion","Configuración (empresa, ISV, facturación, precios PVC)"]]]
+];
+const PERFILES_BASE = {
+  admin: { txt: "Administrador", permisos: null },
+  vendedor: { txt: "Vendedor", permisos: { cotizar: true, pvc: true, catalogo: true } },
+  taller: { txt: "Taller", permisos: { pvc: true, oc_gastos: true, compras_inv: true } },
+  personalizado: { txt: "Personalizado", permisos: {} }
+};
+const PERMISOS_ANTES = { cotizar: true, pvc: true, catalogo: true };   // servidor sin la v13
+const LS_DIRECTORIO = "vitra.directorio.v1";
+
+/* ¿Puede el usuario actual hacer esto? El administrador puede todo. */
+function puedeP(p){
+  if(esAdmin()) return true;
+  const per = SESION.permisos && typeof SESION.permisos === "object" ? SESION.permisos : PERMISOS_ANTES;
+  return !!per[p];
+}
+function empresaOk(m){ return esAdmin() || !Array.isArray(SESION.empresas) || SESION.empresas.includes(m || "vidrieria"); }
+function aplicarPermisos(){
+  document.querySelectorAll("[data-perm]").forEach(e => e.classList.toggle("sin-permiso", !e.dataset.perm.split("|").some(puedeP)));
+  document.querySelectorAll("[data-emp]").forEach(e => { if(!empresaOk(e.dataset.emp)) e.classList.add("sin-permiso"); });
+  document.querySelectorAll("[data-soloadmin]").forEach(e => e.classList.toggle("sin-permiso", !esAdmin()));
+}
+function tabPermitida(t){
+  if(t === "cot") return puedeP("cotizar") && empresaOk("vidrieria");
+  if(t === "mue") return puedeP("cotizar") && empresaOk("muebles");
+  if(t === "pvc") return puedeP("pvc") && empresaOk("vidrieria");
+  if(t === "adm") return puedeP("configuracion");
+  if(t === "cat" || t === "sol") return puedeP("catalogo");
+  if(t === "neg") return puedeP("negocios");
+  return true;
+}
+/* Datos de sesión que manda el servidor (perfil, empresas y permisos) */
+function sesionPermisos(s){
+  if(!s) return;
+  if(s.perfil !== undefined) SESION.perfil = s.perfil;
+  if(Array.isArray(s.empresas)) SESION.empresas = s.empresas;
+  if(s.permisos && typeof s.permisos === "object") SESION.permisos = s.permisos;
+  if(s.rol) SESION.rol = s.rol;
+}
+/* Personas para asignar citas (directorio del servidor + lista del archivo) */
+function usrDirectorio(){ try{ const l = JSON.parse(localStorage.getItem(LS_DIRECTORIO) || "[]"); return Array.isArray(l) ? l : []; }catch(e){ return []; } }
+async function usrCargarDirectorio(){
+  if(!SB_ON || !SESION.token) return;
+  try{ const r = await sbRpc("usr_directorio", {}); if(Array.isArray(r)) localStorage.setItem(LS_DIRECTORIO, JSON.stringify(r)); }catch(e){}
+}
+
+/* ---------- Administración de usuarios (solo perfil administrador) ---------- */
+let USR_LISTA = [];
+async function usrFuncion(cuerpo){
+  const tk = await sbToken();
+  if(!tk || tk === "__red") return { ok: false, error: "Sin conexión con el servidor." };
+  const r = await sbFetch("/functions/v1/usuarios", { method: "POST",
+    headers: { apikey: SB.key, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+  if(r.status === 404) return { ok: false, error: "Falta publicar la función «usuarios» en Supabase (vea el LEEME, paso de usuarios)." };
+  return r.j || { ok: false, error: sbErr(r, "No respondió el servidor.") };
+}
+function usrRedirect(){ return location.origin + location.pathname; }
+async function usrAbrir(){
+  if(!esAdmin()) return toast("Solo el administrador crea usuarios y da permisos.", "err");
+  if(!SB_ON || !SESION.token) return toast("Los usuarios se administran con conexión a la nube.", "err");
+  cerrar("modalConfig");
+  ctlModal("👥 Usuarios y permisos", '<p class="muted">Cargando…</p>', []);
+  const r = await sbRpc("usr_listar", {});
+  if(!r.ok){ $("ctlMCuerpo").innerHTML = '<div class="note">No se pudo leer la lista: ' + escapeHtml(r.error || "") + '<br>¿Ya ejecutó <b>supabase_v13_usuarios_permisos.sql</b>?</div>'; return; }
+  USR_LISTA = r.usuarios || [];
+  usrPintarLista();
+}
+function usrChips(u){
+  return '<span class="usr-chip ' + (u.perfil === "admin" ? "a" : "p") + '">' + escapeHtml((PERFILES_BASE[u.perfil] || PERFILES_BASE.personalizado).txt) + '</span>' +
+    (u.empresas || []).map(e => '<span class="usr-chip ' + (e === "muebles" ? "m" : "v") + '">' + escapeHtml((EMPRESAS.find(x => x[0] === e) || [e, e])[1]) + '</span>').join("") +
+    (u.activo ? "" : '<span class="usr-chip off">Desactivado</span>') +
+    (u.cambiar_clave ? '<span class="usr-chip off">Debe cambiar su contraseña</span>' : "");
+}
+function usrPintarLista(){
+  const ini = n => String(n || "?").split(/\s+/).map(x => x[0] || "").join("").slice(0, 2).toUpperCase();
+  ctlModal("👥 Usuarios y permisos",
+    '<div class="usr-top"><b>' + USR_LISTA.length + (USR_LISTA.length === 1 ? " usuario" : " usuarios") + '</b></div>' +
+    USR_LISTA.map(u => '<div class="usr-fila"><div class="usr-av">' + escapeHtml(ini(u.nombre)) + '</div><div class="usr-n"><b>' + escapeHtml(u.nombre) + '</b> · ' + escapeHtml(u.usuario) +
+      '<small>' + escapeHtml(u.correo || "") + (u.entro ? "" : " · aún no ha entrado") + '</small>' + usrChips(u) + '</div>' +
+      '<button type="button" class="action-small edit" data-usr="' + escapeHtml(u.user_id) + '">Editar</button></div>').join("") +
+    '<div class="note" style="margin-top:12px">🔑 El administrador pone la contraseña al crear el usuario y puede cambiarla cuando quiera. Si marca «pedirle que la cambie», la persona escoge una propia al entrar. Las contraseñas se guardan cifradas en Supabase; el programa no las guarda.</div>',
+    [{ txt: "＋ Nuevo usuario", cls: "save", fn: () => usrForm(null) }]);
+  $("ctlMCuerpo").querySelectorAll("[data-usr]").forEach(b => b.onclick = () => usrForm(USR_LISTA.find(x => x.user_id === b.dataset.usr)));
+}
+function usrPermisosDe(perfil){ return Object.assign({}, (PERFILES_BASE[perfil] || {}).permisos || {}); }
+function usrForm(u){
+  const nuevo = !u, v = u || { nombre: "", usuario: "", correo: "", perfil: "vendedor", empresas: ["vidrieria","muebles"], permisos: usrPermisosDe("vendedor"), activo: true };
+  const yo = u && u.usuario === SESION.usuario;
+  ctlModal(nuevo ? "Nuevo usuario" : "Editar · " + v.nombre,
+    '<div class="form-grid ctl-form">' +
+    ctlCampo("usNom", "Nombre completo *", ctlIn("usNom", v.nombre, 'maxlength="120"')) +
+    ctlCampo("usUsr", "Usuario (para entrar) *", ctlIn("usUsr", v.usuario, 'maxlength="30" autocapitalize="off" placeholder="ej.: ventas3"')) +
+    ctlCampo("usCor", nuevo ? "Correo (para identificarlo) *" : "Correo", ctlIn("usCor", v.correo, 'type="email" maxlength="160"' + (nuevo ? ' placeholder="ej.: ventasallsupplierhn+ventas3@gmail.com"' : " readonly")), true) +
+    ctlCampo("usPer", "Perfil base", '<select id="usPer"' + (yo ? " disabled" : "") + '>' + Object.keys(PERFILES_BASE).map(k => '<option value="' + k + '"' + (k === v.perfil ? " selected" : "") + '>' + PERFILES_BASE[k].txt + '</option>').join("") + '</select>') +
+    ctlCampo("usAct", "Estado", '<select id="usAct"' + (yo ? " disabled" : "") + '><option value="1"' + (v.activo ? " selected" : "") + '>Activo</option><option value="0"' + (!v.activo ? " selected" : "") + '>Desactivado (no puede entrar)</option></select>') +
+    (nuevo ? ctlCampo("usPw1", "Contraseña inicial * (mínimo 8)", '<input id="usPw1" type="password" autocomplete="new-password" minlength="8" maxlength="72">', true) +
+             ctlCampo("usPw2", "Repetir contraseña *", '<input id="usPw2" type="password" autocomplete="new-password" minlength="8" maxlength="72">', true) : "") +
+    '</div>' +
+    (nuevo ? '<label class="usr-ck"><input type="checkbox" id="usCambiar" checked> Pedirle que la cambie la primera vez que entre</label>' +
+      '<div class="note" style="margin-top:8px">🔑 Usted le entrega la contraseña a la persona. Sin correos: entra de inmediato con su usuario o su correo.</div>' : "") +
+    '<div class="usr-sec">Empresas en las que trabaja</div><div class="usr-emp">' +
+      EMPRESAS.map(e => '<label><input type="checkbox" data-emp-ck="' + e[0] + '"' + ((v.empresas || []).includes(e[0]) ? " checked" : "") + '> ' + e[1] + '</label>').join("") + '</div>' +
+    '<div class="usr-sec">Permisos <span>· el perfil los marca; puede activar o quitar cualquier módulo</span></div><div class="usr-perm" id="usPerm">' +
+      PERMISOS.map(g => '<div class="h">' + g[0] + '</div>' + g[1].map(p => '<label><span>' + p[1] + '</span><input type="checkbox" data-perm-ck="' + p[0] + '"' + ((v.permisos || {})[p[0]] ? " checked" : "") + '></label>').join("")).join("") +
+      '<div class="usr-nota">Crear usuarios y dar permisos: solo el perfil <b>Administrador</b>.</div></div>' +
+    (yo ? '<div class="note" style="margin-top:10px">Es su propio usuario: no puede quitarse el perfil de administrador ni desactivarse.</div>' : ''),
+    [].concat(nuevo ? [] : [{ txt: "🔑 Cambiar contraseña", cls: "pdf", fn: () => usrCambiarClave(u) }],
+      [{ txt: "← Volver", cls: "new", fn: usrPintarLista },
+       { txt: nuevo ? "Crear usuario" : "Guardar", cls: "save", fn: async () => {
+        const datos = usrLeer();
+        if(!datos.nombre) return ctlAviso("Escriba el nombre.");
+        if(!/^[a-z0-9._-]{3,30}$/.test(datos.usuario)) return ctlAviso("El usuario debe tener de 3 a 30 letras o números, sin espacios ni tildes.");
+        if(!datos.empresas.length) return ctlAviso("Marque al menos una empresa.");
+        if(USR_LISTA.some(x => x.usuario === datos.usuario && (nuevo || x.user_id !== u.user_id))) return ctlAviso("Ese usuario ya existe; elija otro.");
+        let r;
+        if(nuevo){
+          const correo = ctlVal("usCor").toLowerCase();
+          if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) return ctlAviso("Escriba un correo válido.");
+          if(USR_LISTA.some(x => String(x.correo || "").toLowerCase() === correo)) return ctlAviso("Ese correo ya tiene usuario.");
+          const pw = $("usPw1").value;
+          if(pw.length < 8) return ctlAviso("La contraseña debe tener al menos 8 caracteres.");
+          if(pw !== $("usPw2").value) return ctlAviso("Las dos contraseñas no coinciden.");
+          r = await usrFuncion({ accion: "crear", correo, clave: pw, cambiar: $("usCambiar").checked, perfil: datos });
+          if(r.ok) toast("✔ Usuario «" + datos.usuario + "» creado. Ya puede entrar con la contraseña que usted le dio.", "ok");
+        }else{
+          r = await sbRpc("usr_guardar", { d: Object.assign({ user_id: u.user_id }, datos) });
+          if(r.ok) toast("✔ Usuario actualizado.", "ok");
+        }
+        if(!r.ok) return ctlAviso(r.error || "No se pudo guardar.");
+        usrAbrir(); usrCargarDirectorio();
+      } }]));
+  const marcar = () => {
+    const per = $("usPer").value, adm = per === "admin";
+    $("usPerm").querySelectorAll("[data-perm-ck]").forEach(c => { c.disabled = adm; if(adm) c.checked = true; });
+    document.querySelectorAll("[data-emp-ck]").forEach(c => { c.disabled = adm; if(adm) c.checked = true; });
+  };
+  $("usPer").onchange = () => {
+    const base = usrPermisosDe($("usPer").value);
+    if($("usPer").value !== "personalizado") $("usPerm").querySelectorAll("[data-perm-ck]").forEach(c => { c.checked = !!base[c.dataset.permCk]; });
+    marcar();
+  };
+  $("usPerm").addEventListener("change", e => {
+    if(!e.target.dataset.permCk) return;
+    const sel = $("usPer").value; if(sel === "admin") return;
+    const actual = usrLeer().permisos, base = usrPermisosDe(sel);
+    const igual = Object.keys(Object.assign({}, actual, base)).every(k => !!actual[k] === !!base[k]);
+    if(!igual) $("usPer").value = "personalizado";
+  });
+  marcar();
+}
+function usrLeer(){
+  const permisos = {};
+  $("usPerm").querySelectorAll("[data-perm-ck]").forEach(c => { if(c.checked) permisos[c.dataset.permCk] = true; });
+  return { nombre: ctlVal("usNom"), usuario: ctlVal("usUsr").toLowerCase(), correo: ctlVal("usCor").toLowerCase(), perfil: $("usPer").value,
+    activo: $("usAct").value === "1", empresas: [...document.querySelectorAll("[data-emp-ck]")].filter(c => c.checked).map(c => c.dataset.empCk), permisos };
+}
+
+/* ---------- v13.1 · El administrador cambia la contraseña de un usuario ---------- */
+function usrCambiarClave(u){
+  const yo = u.usuario === SESION.usuario;
+  ctlModal("Cambiar contraseña · " + u.nombre,
+    '<div class="form-grid ctl-form">' +
+    ctlCampo("usPwN1", "Nueva contraseña * (mínimo 8)", '<input id="usPwN1" type="password" autocomplete="new-password" minlength="8" maxlength="72">', true) +
+    ctlCampo("usPwN2", "Repetir contraseña *", '<input id="usPwN2" type="password" autocomplete="new-password" minlength="8" maxlength="72">', true) + '</div>' +
+    (yo ? "" : '<label class="usr-ck"><input type="checkbox" id="usPwCambiar" checked> Pedirle que la cambie la próxima vez que entre</label>') +
+    '<div class="note" style="margin-top:10px">La contraseña anterior deja de funcionar al guardar.</div>',
+    [{ txt: "← Volver", cls: "new", fn: () => usrForm(u) },
+     { txt: "Guardar contraseña", cls: "save", fn: async () => {
+        const a = $("usPwN1").value;
+        if(a.length < 8) return ctlAviso("La contraseña debe tener al menos 8 caracteres.");
+        if(a !== $("usPwN2").value) return ctlAviso("Las dos contraseñas no coinciden.");
+        const r = await usrFuncion({ accion: "clave", user_id: u.user_id, clave: a, cambiar: !yo && $("usPwCambiar").checked });
+        if(!r.ok) return ctlAviso(r.error || "No se pudo cambiar la contraseña.");
+        toast("✔ Contraseña de «" + u.usuario + "» cambiada.", "ok");
+        usrAbrir();
+      } }]);
+}
+/* La persona entra con la contraseña que le dio el administrador y debe poner una propia */
+function usrForzarClave(pinAnterior){
+  const box = document.createElement("div");
+  box.className = "login"; box.id = "usrClave"; box.style.display = "grid"; box.style.zIndex = "5000";
+  box.innerHTML = '<div class="login-box"><h2>Cree su contraseña</h2><p class="sub">El administrador le pidió poner una contraseña propia.</p>' +
+    '<div class="field"><label for="usrPw1">Contraseña nueva</label><input id="usrPw1" type="password" autocomplete="new-password" minlength="8" maxlength="72"></div>' +
+    '<div class="field"><label for="usrPw2">Repítala</label><input id="usrPw2" type="password" autocomplete="new-password" minlength="8" maxlength="72"></div>' +
+    '<p class="muted small" style="margin:0 0 10px">Al menos 8 caracteres y distinta a la que le dieron. Nadie más la conoce.</p>' +
+    '<div class="alerta err" id="usrAl"></div><button type="button" class="save" id="usrGuardar" style="color:#fff;width:100%">Guardar contraseña</button></div>';
+  document.body.appendChild(box);
+  $("usrGuardar").onclick = async () => {
+    const a = $("usrPw1").value, b = $("usrPw2").value, al = $("usrAl");
+    const mal = t => { al.className = "alerta show err"; al.textContent = t; };
+    al.className = "alerta err";
+    if(a.length < 8) return mal("La contraseña debe tener al menos 8 caracteres.");
+    if(a !== b) return mal("Las dos contraseñas no coinciden.");
+    if(a === pinAnterior) return mal("Use una contraseña distinta a la que le dio el administrador.");
+    $("usrGuardar").disabled = true;
+    const tk = await sbToken();
+    const r = tk && tk !== "__red" ? await sbFetch("/auth/v1/user", { method: "PUT", headers: { apikey: SB.key, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ password: a }) }) : { ok: false, red: true };
+    if(!r.ok){ $("usrGuardar").disabled = false; return mal(sbErr(r, "No se pudo guardar. Revise la conexión e intente otra vez.")); }
+    await sbRpc("mi_clave_lista", {}).catch(() => {});
+    try{   // para entrar sin internet con la contraseña nueva
+      const lista = sbUsuariosNube(), c = lista.find(x => x.usuario === SESION.usuario);
+      if(c){ c.pinHash = await huellaFuerte(SESION.usuario, a); localStorage.setItem(SB.lsUsuarios, JSON.stringify(lista)); }
+    }catch(e){}
+    box.remove(); toast("✔ Su contraseña quedó guardada. Úsela la próxima vez que entre.", "ok");
+  };
+  setTimeout(() => { try{ $("usrPw1").focus(); }catch(e){} }, 50);
+}
+
+/* ---------- Invitación / restablecer: el usuario crea su contraseña ---------- */
+function usrLeerEnlace(){
+  const h = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+  const tipo = h.get("type"), tk = h.get("access_token");
+  if(h.get("error_description")) return { error: h.get("error_description").replace(/\+/g, " ") };
+  return tk && (tipo === "invite" || tipo === "recovery" || tipo === "signup") ? { tipo, tk } : null;
+}
+function usrPantallaClave(){
+  const e = usrLeerEnlace(); if(!e) return false;
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(x){}
+  const box = document.createElement("div");
+  box.className = "login"; box.id = "usrClave"; box.style.display = "grid"; box.style.zIndex = "5000";
+  if(e.error){
+    box.innerHTML = '<div class="login-box"><h2>Enlace vencido</h2><p class="sub">' + escapeHtml(e.error) + '</p><p>Pida al administrador que le reenvíe la invitación.</p><button type="button" class="save" id="usrCerrar" style="color:#fff;width:100%">Ir al acceso</button></div>';
+    document.body.appendChild(box); $("usrCerrar").onclick = () => box.remove(); return true;
+  }
+  box.innerHTML = '<div class="login-box"><h2>' + (e.tipo === "recovery" ? "Nueva contraseña" : "Bienvenido") + '</h2><p class="sub">Cree su contraseña para entrar al sistema.</p>' +
+    '<div class="field"><label for="usrPw1">Contraseña nueva</label><input id="usrPw1" type="password" autocomplete="new-password" minlength="8"></div>' +
+    '<div class="field"><label for="usrPw2">Repítala</label><input id="usrPw2" type="password" autocomplete="new-password" minlength="8"></div>' +
+    '<p class="muted small" style="margin:0 0 10px">Al menos 8 caracteres. Nadie más la ve: ni el administrador.</p>' +
+    '<div class="alerta err" id="usrAl"></div><button type="button" class="save" id="usrGuardar" style="color:#fff;width:100%">Guardar contraseña</button></div>';
+  document.body.appendChild(box);
+  $("usrGuardar").onclick = async () => {
+    const a = $("usrPw1").value, b = $("usrPw2").value, al = $("usrAl");
+    al.className = "alerta err";
+    if(a.length < 8){ al.className = "alerta show err"; al.textContent = "La contraseña debe tener al menos 8 caracteres."; return; }
+    if(a !== b){ al.className = "alerta show err"; al.textContent = "Las dos contraseñas no coinciden."; return; }
+    $("usrGuardar").disabled = true;
+    const r = await sbFetch("/auth/v1/user", { method: "PUT", headers: { apikey: SB.key, Authorization: "Bearer " + e.tk, "Content-Type": "application/json" }, body: JSON.stringify({ password: a }) });
+    $("usrGuardar").disabled = false;
+    if(!r.ok){ al.className = "alerta show err"; al.textContent = sbErr(r, "No se pudo guardar. El enlace pudo vencer: pida otro al administrador."); return; }
+    const correo = (r.j && (r.j.email || (r.j.user && r.j.user.email))) || "";
+    box.innerHTML = '<div class="login-box"><h2>✔ Listo</h2><p class="sub">Su contraseña quedó guardada.</p><p>Entre con su correo <b>' + escapeHtml(correo) + '</b> o su usuario y la contraseña que acaba de crear.</p><button type="button" class="save" id="usrIr" style="color:#fff;width:100%">Ir al acceso</button></div>';
+    $("usrIr").onclick = () => { box.remove(); if(correo){ $("logUsuario").value = "__otro"; $("logUsuario").dispatchEvent(new Event("change")); $("logCorreo").value = correo; } };
+  };
+  return true;
+}
+
 /* ══════════ v12.5 · HISTORIAL DE COTIZACIONES: etapa, siguiente paso y acciones ══════════ */
 const ETAPAS = ["Borrador","Enviada","Aceptada","Venta","Facturada","Cobrada","Entregada"];
 let HIST_ETAPA = "", CTL_CARGADO = 0, CTL_PROMESA = null;
@@ -4944,9 +5330,9 @@ function etapaDe(p){
     const saldo = r2c(Number(v.total) - ctlCobrado(p.id));
     const facs = CTL.fac.filter(f => f.proyecto_id === p.id && !f.anulada).length, cpb = cpbDe(p.id);
     if(ent) return { n: 7, txt: "📦 Entregada", cls: "s7" };
-    if(v.estado === "Cobrada" || (esAdmin() && saldo <= 0.009 && Number(v.total) > 0)) return { n: 6, txt: "Cobrada", cls: "s6" };
-    if(facs || cpb || v.estado === "Facturada") return { n: 5, txt: (facs || v.estado === "Facturada" ? "Facturada" : "Comprobante") + (esAdmin() && saldo > 0.009 ? " · saldo " + cL(saldo) : ""), cls: "s5" };
-    return { n: 4, txt: "Venta" + (esAdmin() && saldo > 0.009 && ctlCobrado(p.id) > 0 ? " · saldo " + cL(saldo) : ""), cls: "s4" };
+    if(v.estado === "Cobrada" || (puedeP("ventas") && saldo <= 0.009 && Number(v.total) > 0)) return { n: 6, txt: "Cobrada", cls: "s6" };
+    if(facs || cpb || v.estado === "Facturada") return { n: 5, txt: (facs || v.estado === "Facturada" ? "Facturada" : "Comprobante") + (puedeP("ventas") && saldo > 0.009 ? " · saldo " + cL(saldo) : ""), cls: "s5" };
+    return { n: 4, txt: "Venta" + (puedeP("ventas") && saldo > 0.009 && ctlCobrado(p.id) > 0 ? " · saldo " + cL(saldo) : ""), cls: "s4" };
   }
   if(ent) return { n: 7, txt: "📦 Entregada", cls: "s7" };
   if(fir && fir.estado === "Aceptada") return { n: 3, txt: "✍ Aceptada", cls: "s3" };
@@ -4960,7 +5346,7 @@ function etapaDe(p){
 }
 /* Siguiente paso sugerido para cada etapa (respeta el rol) */
 function siguientePaso(p, e){
-  const adm = esAdmin(), nube = SB_ON && !!SESION.token;
+  const adm = puedeP("ventas"), nube = SB_ON && !!SESION.token;
   if(e.rechazada) return { acc: "dup", txt: "⧉ Recotizar" };
   if(e.n === 1) return { acc: "enviar", txt: "📤 Enviar" };
   if(e.n === 2) return p.telefono && nube ? { acc: "seguir", txt: "✆ Seguimiento" } : { acc: "enviar", txt: "📤 Enviar" };
@@ -4971,7 +5357,7 @@ function siguientePaso(p, e){
   return { acc: "ver", txt: "👁 Ver" };
 }
 function histAcciones(p){
-  const adm = esAdmin(), nube = SB_ON && !!SESION.token, mz = (p.modulo || "vidrieria") === "muebles";
+  const adm = puedeP("ventas"), nube = SB_ON && !!SESION.token, mz = (p.modulo || "vidrieria") === "muebles";
   const v = nube && typeof ctlVenta === "function" ? ctlVenta(p.id) : null, vOk = v && v.estado !== "Anulada";
   const saldo = vOk ? r2c(Number(v.total) - ctlCobrado(p.id)) : 0;
   const l = [
@@ -4993,7 +5379,7 @@ function histAcciones(p){
     l.push({ acc: "ficha", i: "📊", txt: "Ficha del proyecto" });
   }
   l.push({ sep: true }, { acc: "dup", i: "⧉", txt: "Duplicar" });
-  if(adm) l.push({ acc: "del", i: "🗑", txt: "Eliminar", rojo: true });
+  if(puedeP("eliminar")) l.push({ acc: "del", i: "🗑", txt: "Eliminar", rojo: true });
   return l;
 }
 function histMenu(btn){
@@ -5120,6 +5506,7 @@ async function sincronizar(silencioso){
     const r = await api("listar", {});
     if(!r.ok){ if(!silencioso) toast(r.error || "No se pudo sincronizar.", "err"); return; }
     if(r.config) { aplicarConfigServidor(r.config); aplicarConfigUI(); }
+    if(r.permisos !== undefined || r.rol){ sesionPermisos(r); guardarConfigLocal(); aplicarRol(); }
     if(typeof pintarSelloCatalogo === "function") pintarSelloCatalogo();
     const conflictos = [];
     (r.proyectos || []).forEach(remoto => {
@@ -5327,7 +5714,8 @@ async function exportarExcel(){
 
 /* ── 14. MODAL DE CONFIGURACIÓN ──────────────────────────────── */
 function abrirConfig(){
-  if(!esAdmin()) return toast("Solo el administrador puede abrir la configuración.", "err");
+  if(!puedeP("configuracion")) return toast("Su usuario no tiene permiso de configuración.", "err");
+  if($("btnUsuarios")) $("btnUsuarios").onclick = usrAbrir;
   $("cfgAlerta").className = "alerta";
   const fijo = !!AJUSTES_FABRICA.apiUrl, est = $("estadoConexion");
   if(fijo && SESION.token){
@@ -5393,7 +5781,7 @@ function guardarConfig(){
   pintarFormulario(datos);
   cerrar("modalConfig");
   toast("Configuración guardada.", "ok");
-  if(SB_ON && esAdmin() && SESION.token){
+  if(SB_ON && puedeP("configuracion") && SESION.token){
     api("guardarConfig", { config:{ empresa:CFG.empresa, gerente:CFG.gerente, rtn:CFG.rtn, telefono:CFG.telefono,
       correo:CFG.correo, direccion:CFG.direccion, isv:CFG.isv, validez:CFG.validez, areaMin:CFG.areaMin,
       prefijo:CFG.prefijo, notas:CFG.notas, materiales:CFG.materiales } })
@@ -5544,6 +5932,7 @@ function conectarEventos(){
    como módulo independiente para que no interfiera con la cotización. */
 const PVC = (function(){
 let lastCalculatedTotal = 0;
+let lastSummary = [];   // v13.2: materiales calculados (se guardan con el proyecto)
 
 const INCH_PER_METER=39.37007874; const CM_PER_INCH=2.54;
 const library=[
@@ -5675,21 +6064,21 @@ function calcular(){
   if(m.kind==='linear'){
    const arr=cuts[m.id]||[]; const base=arr.reduce((s,c)=>s+c.length,0); const target=base*(1+waste); let bins=optimize(arr,cfg.content,m.name); const minStock=Math.ceil(target/cfg.content); while(bins.length<minStock)bins.push({used:0,cuts:[]});
    const purchase=bins.length,cost=purchase*cfg.price,scrap=purchase*cfg.content-target; totalCost+=cost;totalLances+=purchase;totalLinearIn+=target;totalScrap+=Math.max(0,scrap);
-   summary.push({category:m.category,name:m.name,unit:'pulgadas / lances',required:target,purchase,cost,price:cfg.price,scrap:Math.max(0,scrap)});
+   summary.push({id:m.id,category:m.category,name:m.name,unit:'pulgadas / lances',required:target,purchase,cost,price:cfg.price,scrap:Math.max(0,scrap)});
    bins.forEach((b,i)=>cutRows.push(`<tr><td>${m.name}</td><td>${i+1}</td><td>${b.cuts.length?b.cuts.map(c=>pvFmt(c.length,decimals)+'”').join(' + '):'Reserva por desperdicio'}</td><td class="num">${pvFmt(b.used,decimals)} pulg</td><td class="num">${pvFmt(cfg.content-b.used,decimals)} pulg</td><td class="num">${pvFmt((cfg.content-b.used)/12,decimals)} pies</td></tr>`));
    arr.forEach(c=>{const k=m.id+'|'+c.length;const x=fabMap.get(k)||{name:m.name,measure:pvFmt(c.length)+' pulg',qty:0,ref:new Set()};x.qty++;x.ref.add(c.label);fabMap.set(k,x)})
   } else if(m.kind==='area'){
    const req=(area[m.id]||0)*(1+waste),purchase=cfg.content>0?Math.ceil(req/cfg.content):req,cost=purchase*cfg.price,scrap=purchase*cfg.content-req;totalCost+=cost;
    const isGlass=m.id==='vidrio';
-   summary.push({category:m.category,name:m.name,unit:isGlass?'pie² / láminas':'pie² / rollos',required:req,purchase,cost,price:cfg.price,scrap:Math.max(0,scrap)});
+   summary.push({id:m.id,category:m.category,name:m.name,unit:isGlass?'pie² / láminas':'pie² / rollos',required:req,purchase,cost,price:cfg.price,scrap:Math.max(0,scrap)});
    fabMap.set(m.id,{name:m.name,measure:isGlass?'Área total de ventanas corredizas':'Área de una hoja por ventana',qty:req,ref:new Set([isGlass?'Lámina: 8 pies × 4 pies = 32 pie²':'Rollo: 100 pies × 5 pies = 500 pie²'])})
   } else if(m.kind==='unit'){
-   const req=(units[m.id]||0)*(1+waste),purchase=Math.ceil(req/cfg.content)*cfg.content,cost=(purchase/cfg.content)*cfg.price;totalCost+=cost;summary.push({category:m.category,name:m.name,unit:'unidades',required:req,purchase,cost,price:cfg.price,scrap:purchase-req});fabMap.set(m.id,{name:m.name,measure:'Unidad',qty:purchase,ref:new Set([m.rule])})
+   const req=(units[m.id]||0)*(1+waste),purchase=Math.ceil(req/cfg.content)*cfg.content,cost=(purchase/cfg.content)*cfg.price;totalCost+=cost;summary.push({id:m.id,category:m.category,name:m.name,unit:'unidades',required:req,purchase,cost,price:cfg.price,scrap:purchase-req});fabMap.set(m.id,{name:m.name,measure:'Unidad',qty:purchase,ref:new Set([m.rule])})
   } else if(m.kind==='linear_bulk'){
-   const reqIn=(units[m.id]||0)*(1+waste),reqFeet=reqIn/12,purchase=Math.ceil(reqIn/cfg.content),cost=purchase*cfg.price,scrap=purchase*cfg.content-reqIn;totalCost+=cost;totalLinearIn+=reqIn;summary.push({category:m.category,name:m.name,unit:'pies lineales',required:reqFeet,purchase,cost,price:cfg.price,scrap:scrap/12});fabMap.set(m.id,{name:m.name,measure:'Pie lineal',qty:reqFeet,ref:new Set([m.rule])})
+   const reqIn=(units[m.id]||0)*(1+waste),reqFeet=reqIn/12,purchase=Math.ceil(reqIn/cfg.content),cost=purchase*cfg.price,scrap=purchase*cfg.content-reqIn;totalCost+=cost;totalLinearIn+=reqIn;summary.push({id:m.id,category:m.category,name:m.name,unit:'pies lineales',required:reqFeet,purchase,cost,price:cfg.price,scrap:scrap/12});fabMap.set(m.id,{name:m.name,measure:'Pie lineal',qty:reqFeet,ref:new Set([m.rule])})
   }
  }
- lastCalculatedTotal=totalCost; document.getElementById('pvMVentanas').textContent=totalWindows;document.getElementById('pvMLances').textContent=totalLances;document.getElementById('pvMMetros').textContent=pvFmt(totalLinearIn/INCH_PER_METER);document.getElementById('pvMSobrante').textContent=pvFmt(totalScrap)+' pulg';document.getElementById('pvMCosto').textContent=pvMoney(totalCost);
+ lastCalculatedTotal=totalCost; lastSummary=summary.filter(s=>s.purchase>0&&s.cost>0).map(s=>({id:s.id,nombre:s.name,unidad:s.unit,cantidad:Math.round(s.purchase*1000)/1000,costo:Math.round(s.cost*100)/100})); document.getElementById('pvMVentanas').textContent=totalWindows;document.getElementById('pvMLances').textContent=totalLances;document.getElementById('pvMMetros').textContent=pvFmt(totalLinearIn/INCH_PER_METER);document.getElementById('pvMSobrante').textContent=pvFmt(totalScrap)+' pulg';document.getElementById('pvMCosto').textContent=pvMoney(totalCost);
  document.getElementById('pvResumenBody').innerHTML=summary.map(s=>`<tr><td>${s.name}</td><td>${s.unit}</td><td class="num">${pvFmt(s.required)}</td><td class="num">${pvFmt(s.purchase,0)}</td><td class="num">${pvMoney(s.price)}</td><td class="num"><strong>${pvMoney(s.cost)}</strong></td><td class="num">${pvFmt(s.scrap)}</td></tr>`).join('')+`<tr><td colspan="5"><strong>Total</strong></td><td class="num"><strong>${pvMoney(totalCost)}</strong></td><td></td></tr>`;
  document.getElementById('pvTotalesBody').innerHTML=summary.map(s=>`<tr><td>${s.category||'-'}</td><td><strong>${s.name}</strong></td><td>${s.unit}</td><td class="num">${pvFmt(s.required)}</td><td class="num">${pvFmt(s.purchase,0)}</td><td class="num">${pvMoney(s.price)}</td><td class="num"><strong>${pvMoney(s.cost)}</strong></td><td class="num">${pvFmt(s.scrap)}</td></tr>`).join('')||'<tr><td colspan="8">No hay materiales incluidos.</td></tr>';
  document.getElementById('pvTotalesFoot').innerHTML=`<tr><td colspan="6"><strong>Total general de materiales</strong></td><td class="num"><strong>${pvMoney(totalCost)}</strong></td><td></td></tr>`;
@@ -5732,7 +6121,7 @@ function limpiar(){
   document.getElementById('pvMMetros').textContent = '0.00';
   document.getElementById('pvMSobrante').textContent = '0.00 pulg';
   document.getElementById('pvMCosto').textContent = 'L 0.00';
-  lastCalculatedTotal = 0;
+  lastCalculatedTotal = 0; lastSummary = [];
 }
 function exportar(){
   const v = id => { const e = document.getElementById(id); return e ? e.value : ""; };
@@ -5746,7 +6135,7 @@ function exportar(){
   });
   return {
     unidad:v('pvUnidad'), tipo:v('pvTipo'), desperdicio:v('pvDesperdicio'), lance:v('pvLance'),
-    moneda:v('pvMoneda'), decimales:v('pvDecimales'), nota:v('pvNota'), costo:lastCalculatedTotal,
+    moneda:v('pvMoneda'), decimales:v('pvDecimales'), nota:v('pvNota'), costo:lastCalculatedTotal, materiales:lastSummary,
     ventanas:[...document.querySelectorAll('#pvVentanasBody tr')].map(tr => ({
       descripcion: tr.querySelector('.descripcion').value,
       alto: tr.querySelector('.alto').value,
@@ -5781,6 +6170,7 @@ function importar(o){
   filas.forEach(addWindowRow);
   actualizarUnidad();
   lastCalculatedTotal = Number(o.costo) || 0;
+  lastSummary = Array.isArray(o.materiales) ? o.materiales : [];
 }
 function iniciarModulo(){
   renderLibrary(); addWindowRow(); actualizarUnidad(); aplicarLongitudLance();
@@ -6014,7 +6404,7 @@ function firmaSeccionFicha(pid){
     '<div class="ctl-acc-head" style="margin-top:10px">' + (f.estado === "Aceptada" ? '<a class="btn-outline" style="text-decoration:none" target="_blank" rel="noopener" href="' + urlBasePrograma() + 'firma.html?t=' + f.token + '">📄 Ver cotización firmada</a>' : '') +
     '<button type="button" class="btn-outline" data-firma="copiar" data-token="' + f.token + '">🔗 Copiar enlace</button>' +
     (f.estado === "Pendiente" ? '<button type="button" class="btn-red-outline" data-firma="anular" data-token="' + f.token + '">Anular enlace</button>' : '') +
-    (f.estado === "Aceptada" && esAdmin() && !ctlVenta(pid) ? '<button class="save" style="color:#fff" type="button" data-fx="venta">✔ Convertir en venta</button>' : '') + '</div></div>';
+    (f.estado === "Aceptada" && puedeP("ventas") && !ctlVenta(pid) ? '<button class="save" style="color:#fff" type="button" data-fx="venta">✔ Convertir en venta</button>' : '') + '</div></div>';
 }
 function fechaHoraCorta(iso){
   if(!iso) return "";
@@ -6071,7 +6461,7 @@ function leerCatalogoGuardado(){
 }
 /* Guarda los precios del tipo de PVC que está a la vista, sin borrar los del otro. */
 async function guardarCatalogo(){
-  if(!esAdmin()) return toast("Solo el administrador puede modificar el catálogo.", "err");
+  if(!puedeP("configuracion")) return toast("Su usuario no tiene permiso para cambiar precios.", "err");
   const tipo = $("pvTipo").value;
   const campo = pvCampoPrecio(tipo);
   const guardado = leerCatalogoGuardado();
@@ -6131,7 +6521,7 @@ async function actualizarCatalogo(){
   toast("Precios actualizados desde el servidor · " + n + " materiales.", "ok");
 }
 function restaurarCatalogo(){
-  if(!esAdmin()) return toast("Solo el administrador puede modificar el catálogo.", "err");
+  if(!puedeP("configuracion")) return toast("Su usuario no tiene permiso para cambiar precios.", "err");
   if(!confirm("¿Restaurar los precios y contenidos originales de todos los materiales? Se perderán los valores que haya guardado.")) return;
   localStorage.removeItem(LS.catalogo);
   delete CFG.catalogoPvc;
@@ -6638,7 +7028,8 @@ function iniciar(){
   ctlEventos();
   negIniciar();
   ageIniciar();
-  if(SESION.usuario){ abrirApp(); if(CFG.apiUrl && SESION.token){ sincronizar(true); solCargar(true); } }
+  if(SB_ON && typeof usrLeerEnlace === "function" && usrLeerEnlace()){ mostrarLogin(); usrPantallaClave(); }
+  else if(SESION.usuario){ abrirApp(); if(CFG.apiUrl && SESION.token){ sincronizar(true); solCargar(true); } }
   else mostrarLogin();
 
   if("serviceWorker" in navigator){
